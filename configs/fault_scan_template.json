@@ -1,0 +1,63 @@
+{
+  "seed": 1234,
+  "baseline_noise": {
+    "after_clifford_depolarization": 0.001,
+    "before_round_data_depolarization": 0.001,
+    "before_measure_flip_probability": 0.001,
+    "after_reset_flip_probability": 0.001
+  },
+  "direct_metrics": {
+    "enabled": true,
+    "shots": 20000,
+    "silent_weight_cutoff": 0,
+    "max_autocorr_lag": 20
+  },
+  "sinter": {
+    "enabled": true,
+    "num_workers": 4,
+    "decoders": ["pymatching"],
+    "max_shots": 100000,
+    "max_errors": 1000
+  },
+  "experiments": [
+    {
+      "family": "steane",
+      "rounds": 15,
+      "basis": "z",
+      "physical_error_rates": [0.001],
+      "fault": {
+        "kind": "check_measurement",
+        "check_type": "z",
+        "check_index": 0,
+        "probability": 0.001,
+        "rounds": "all"
+      }
+    },
+    {
+      "family": "steane",
+      "rounds": 15,
+      "basis": "z",
+      "physical_error_rates": [0.001],
+      "fault": {
+        "kind": "check_measurement",
+        "check_type": "z",
+        "check_index": 0,
+        "probability": 0.003,
+        "rounds": "all"
+      }
+    },
+    {
+      "family": "steane",
+      "rounds": 15,
+      "basis": "z",
+      "physical_error_rates": [0.001],
+      "fault": {
+        "kind": "check_measurement",
+        "check_type": "z",
+        "check_index": 0,
+        "probability": 0.01,
+        "rounds": "all"
+      }
+    }
+  ]
+}

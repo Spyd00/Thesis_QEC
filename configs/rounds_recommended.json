@@ -1,0 +1,37 @@
+{
+  "seed": 1234,
+  "sweep_physical_error_rate": true,
+  "baseline_noise": {
+    "after_clifford_depolarization": 0.001,
+    "before_round_data_depolarization": 0.001,
+    "before_measure_flip_probability": 0.001,
+    "after_reset_flip_probability": 0.001
+  },
+  "direct_metrics": {
+    "enabled": true,
+    "shots": 20000,
+    "silent_weight_cutoff": 0,
+    "max_autocorr_lag": 20
+  },
+  "sinter": {
+    "enabled": true,
+    "num_workers": 4,
+    "decoders": ["pymatching"],
+    "max_shots": 100000,
+    "max_errors": 1000
+  },
+  "experiments": [
+    {"family": "repetition", "distance": 3, "rounds": 3, "basis": "z", "physical_error_rates": [0.0005, 0.001, 0.002, 0.005]},
+    {"family": "repetition", "distance": 3, "rounds": 9, "basis": "z", "physical_error_rates": [0.0005, 0.001, 0.002, 0.005]},
+    {"family": "repetition", "distance": 5, "rounds": 5, "basis": "z", "physical_error_rates": [0.0005, 0.001, 0.002, 0.005]},
+    {"family": "repetition", "distance": 5, "rounds": 15, "basis": "z", "physical_error_rates": [0.0005, 0.001, 0.002, 0.005]},
+    {"family": "shor", "rounds": 5, "basis": "z", "physical_error_rates": [0.0005, 0.001, 0.002, 0.005]},
+    {"family": "shor", "rounds": 15, "basis": "z", "physical_error_rates": [0.0005, 0.001, 0.002, 0.005]},
+    {"family": "steane", "rounds": 5, "basis": "z", "physical_error_rates": [0.0005, 0.001, 0.002, 0.005]},
+    {"family": "steane", "rounds": 15, "basis": "z", "physical_error_rates": [0.0005, 0.001, 0.002, 0.005]},
+    {"family": "surface", "distance": 3, "rounds": 3, "basis": "x", "physical_error_rates": [0.0005, 0.001, 0.002, 0.005]},
+    {"family": "surface", "distance": 3, "rounds": 9, "basis": "x", "physical_error_rates": [0.0005, 0.001, 0.002, 0.005]},
+    {"family": "surface", "distance": 5, "rounds": 5, "basis": "x", "physical_error_rates": [0.0005, 0.001, 0.002, 0.005]},
+    {"family": "surface", "distance": 5, "rounds": 15, "basis": "x", "physical_error_rates": [0.0005, 0.001, 0.002, 0.005]}
+  ]
+}

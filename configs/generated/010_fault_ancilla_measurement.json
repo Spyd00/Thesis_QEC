@@ -1,0 +1,382 @@
+{
+  "seed": 1234,
+  "sweep_physical_error_rate": true,
+  "baseline_noise": {},
+  "direct_metrics": {
+    "enabled": true,
+    "shots": 50000,
+    "silent_weight_cutoff": 0,
+    "max_autocorr_lag": 20
+  },
+  "sinter": {
+    "enabled": true,
+    "num_workers": 4,
+    "decoders": [
+      "pymatching"
+    ],
+    "max_shots": 200000,
+    "max_errors": 2000
+  },
+  "experiments": [
+    {
+      "label": "baseline_zero_fault_strength",
+      "role": "ancilla_measurement_z_check0",
+      "sec_variant": "starter_unflagged",
+      "family": "shor",
+      "rounds": 15,
+      "basis": "z",
+      "physical_error_rates": [
+        0.001
+      ],
+      "fault": {
+        "kind": "check_measurement",
+        "check_type": "z",
+        "check_index": 0,
+        "pauli": "X",
+        "probability": 0.0,
+        "rounds": "all"
+      }
+    },
+    {
+      "label": "baseline_zero_fault_strength",
+      "role": "ancilla_measurement_z_check0",
+      "sec_variant": "starter_unflagged",
+      "family": "steane",
+      "rounds": 15,
+      "basis": "z",
+      "physical_error_rates": [
+        0.001
+      ],
+      "fault": {
+        "kind": "check_measurement",
+        "check_type": "z",
+        "check_index": 0,
+        "pauli": "X",
+        "probability": 0.0,
+        "rounds": "all"
+      }
+    },
+    {
+      "label": "baseline_zero_fault_strength",
+      "role": "measurement_layer_readout_bias",
+      "sec_variant": "stim_rotated_memory_text_injection",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [
+        0.001
+      ],
+      "surface_text_injection": {
+        "mode": "before",
+        "match_gates": [
+          "M",
+          "MR"
+        ],
+        "noise_gate": "X_ERROR",
+        "target_qubit": null,
+        "probability": 0.0
+      }
+    },
+    {
+      "label": "fault",
+      "role": "ancilla_measurement_z_check0",
+      "sec_variant": "starter_unflagged",
+      "family": "shor",
+      "rounds": 15,
+      "basis": "z",
+      "physical_error_rates": [
+        0.001
+      ],
+      "fault": {
+        "kind": "check_measurement",
+        "check_type": "z",
+        "check_index": 0,
+        "pauli": "X",
+        "probability": 0.0003,
+        "rounds": "all"
+      }
+    },
+    {
+      "label": "fault",
+      "role": "ancilla_measurement_z_check0",
+      "sec_variant": "starter_unflagged",
+      "family": "steane",
+      "rounds": 15,
+      "basis": "z",
+      "physical_error_rates": [
+        0.001
+      ],
+      "fault": {
+        "kind": "check_measurement",
+        "check_type": "z",
+        "check_index": 0,
+        "pauli": "X",
+        "probability": 0.0003,
+        "rounds": "all"
+      }
+    },
+    {
+      "label": "fault",
+      "role": "measurement_layer_readout_bias",
+      "sec_variant": "stim_rotated_memory_text_injection",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [
+        0.001
+      ],
+      "surface_text_injection": {
+        "mode": "before",
+        "match_gates": [
+          "M",
+          "MR"
+        ],
+        "noise_gate": "X_ERROR",
+        "target_qubit": null,
+        "probability": 0.0003
+      }
+    },
+    {
+      "label": "fault",
+      "role": "ancilla_measurement_z_check0",
+      "sec_variant": "starter_unflagged",
+      "family": "shor",
+      "rounds": 15,
+      "basis": "z",
+      "physical_error_rates": [
+        0.001
+      ],
+      "fault": {
+        "kind": "check_measurement",
+        "check_type": "z",
+        "check_index": 0,
+        "pauli": "X",
+        "probability": 0.001,
+        "rounds": "all"
+      }
+    },
+    {
+      "label": "fault",
+      "role": "ancilla_measurement_z_check0",
+      "sec_variant": "starter_unflagged",
+      "family": "steane",
+      "rounds": 15,
+      "basis": "z",
+      "physical_error_rates": [
+        0.001
+      ],
+      "fault": {
+        "kind": "check_measurement",
+        "check_type": "z",
+        "check_index": 0,
+        "pauli": "X",
+        "probability": 0.001,
+        "rounds": "all"
+      }
+    },
+    {
+      "label": "fault",
+      "role": "measurement_layer_readout_bias",
+      "sec_variant": "stim_rotated_memory_text_injection",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [
+        0.001
+      ],
+      "surface_text_injection": {
+        "mode": "before",
+        "match_gates": [
+          "M",
+          "MR"
+        ],
+        "noise_gate": "X_ERROR",
+        "target_qubit": null,
+        "probability": 0.001
+      }
+    },
+    {
+      "label": "fault",
+      "role": "ancilla_measurement_z_check0",
+      "sec_variant": "starter_unflagged",
+      "family": "shor",
+      "rounds": 15,
+      "basis": "z",
+      "physical_error_rates": [
+        0.001
+      ],
+      "fault": {
+        "kind": "check_measurement",
+        "check_type": "z",
+        "check_index": 0,
+        "pauli": "X",
+        "probability": 0.003,
+        "rounds": "all"
+      }
+    },
+    {
+      "label": "fault",
+      "role": "ancilla_measurement_z_check0",
+      "sec_variant": "starter_unflagged",
+      "family": "steane",
+      "rounds": 15,
+      "basis": "z",
+      "physical_error_rates": [
+        0.001
+      ],
+      "fault": {
+        "kind": "check_measurement",
+        "check_type": "z",
+        "check_index": 0,
+        "pauli": "X",
+        "probability": 0.003,
+        "rounds": "all"
+      }
+    },
+    {
+      "label": "fault",
+      "role": "measurement_layer_readout_bias",
+      "sec_variant": "stim_rotated_memory_text_injection",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [
+        0.001
+      ],
+      "surface_text_injection": {
+        "mode": "before",
+        "match_gates": [
+          "M",
+          "MR"
+        ],
+        "noise_gate": "X_ERROR",
+        "target_qubit": null,
+        "probability": 0.003
+      }
+    },
+    {
+      "label": "fault",
+      "role": "ancilla_measurement_z_check0",
+      "sec_variant": "starter_unflagged",
+      "family": "shor",
+      "rounds": 15,
+      "basis": "z",
+      "physical_error_rates": [
+        0.001
+      ],
+      "fault": {
+        "kind": "check_measurement",
+        "check_type": "z",
+        "check_index": 0,
+        "pauli": "X",
+        "probability": 0.01,
+        "rounds": "all"
+      }
+    },
+    {
+      "label": "fault",
+      "role": "ancilla_measurement_z_check0",
+      "sec_variant": "starter_unflagged",
+      "family": "steane",
+      "rounds": 15,
+      "basis": "z",
+      "physical_error_rates": [
+        0.001
+      ],
+      "fault": {
+        "kind": "check_measurement",
+        "check_type": "z",
+        "check_index": 0,
+        "pauli": "X",
+        "probability": 0.01,
+        "rounds": "all"
+      }
+    },
+    {
+      "label": "fault",
+      "role": "measurement_layer_readout_bias",
+      "sec_variant": "stim_rotated_memory_text_injection",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [
+        0.001
+      ],
+      "surface_text_injection": {
+        "mode": "before",
+        "match_gates": [
+          "M",
+          "MR"
+        ],
+        "noise_gate": "X_ERROR",
+        "target_qubit": null,
+        "probability": 0.01
+      }
+    },
+    {
+      "label": "fault",
+      "role": "ancilla_measurement_z_check0",
+      "sec_variant": "starter_unflagged",
+      "family": "shor",
+      "rounds": 15,
+      "basis": "z",
+      "physical_error_rates": [
+        0.001
+      ],
+      "fault": {
+        "kind": "check_measurement",
+        "check_type": "z",
+        "check_index": 0,
+        "pauli": "X",
+        "probability": 0.03,
+        "rounds": "all"
+      }
+    },
+    {
+      "label": "fault",
+      "role": "ancilla_measurement_z_check0",
+      "sec_variant": "starter_unflagged",
+      "family": "steane",
+      "rounds": 15,
+      "basis": "z",
+      "physical_error_rates": [
+        0.001
+      ],
+      "fault": {
+        "kind": "check_measurement",
+        "check_type": "z",
+        "check_index": 0,
+        "pauli": "X",
+        "probability": 0.03,
+        "rounds": "all"
+      }
+    },
+    {
+      "label": "fault",
+      "role": "measurement_layer_readout_bias",
+      "sec_variant": "stim_rotated_memory_text_injection",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [
+        0.001
+      ],
+      "surface_text_injection": {
+        "mode": "before",
+        "match_gates": [
+          "M",
+          "MR"
+        ],
+        "noise_gate": "X_ERROR",
+        "target_qubit": null,
+        "probability": 0.03
+      }
+    }
+  ]
+}

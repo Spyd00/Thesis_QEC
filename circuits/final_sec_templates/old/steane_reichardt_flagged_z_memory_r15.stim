@@ -1,0 +1,1671 @@
+# Steane [[7,1,3]] Z-memory SEC template
+# Paper source: Reichardt, Quantum Sci. Technol. 6, 015007 (2020), Fig. 7
+# Paper qubits 1..7 are Stim qubits 0..6; the three syndrome ancillas are Stim qubits 7..9.
+# No noise is included; use QEC_ROLE comments as fault-injection anchors.
+
+QUBIT_COORDS(0, 2) 0
+QUBIT_COORDS(2, 2) 1
+QUBIT_COORDS(1, 1) 2
+QUBIT_COORDS(4, 2) 3
+QUBIT_COORDS(3, 1) 4
+QUBIT_COORDS(3, 3) 5
+QUBIT_COORDS(2, 0) 6
+QUBIT_COORDS(1, 3.5) 7
+QUBIT_COORDS(3, 3.5) 8
+QUBIT_COORDS(2, 4.5) 9
+
+# Initial data preparation for Z-memory experiment
+# QEC_ROLE data_reset:all:Z_memory
+R 0 1 2 3 4 5 6
+TICK
+# Round 0
+# Reichardt Fig. 7 drawn half: X1357, Z4567, Z2367
+# QEC_ROLE ancilla_reset:x1357:r0:X_basis
+RX 7
+# QEC_ROLE ancilla_reset:z4567:r0:Z_basis
+R 8
+# QEC_ROLE ancilla_reset:z2367:r0:Z_basis
+R 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r0:reichardt_fig7:drawn_half:step01:q5
+CX 7 4
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r0:reichardt_fig7:drawn_half:step02:q7
+CX 6 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r0:reichardt_fig7:drawn_half:step03:q6
+CX 5 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r0:reichardt_fig7:drawn_half:step04:q1
+CX 7 0
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r0:reichardt_fig7:drawn_half:step05:q5
+CX 4 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r0:reichardt_fig7:drawn_half:step06:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r0:reichardt_fig7:drawn_half:step07:q3
+CX 7 2
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r0:reichardt_fig7:drawn_half:step08:q4
+CX 3 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r0:reichardt_fig7:drawn_half:step09:q7
+CX 6 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r0:reichardt_fig7:drawn_half:step10:q7
+CX 7 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r0:reichardt_fig7:drawn_half:step11:q6
+CX 5 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r0:reichardt_fig7:drawn_half:step12:q3
+CX 2 9
+TICK
+# QEC_ROLE ancilla_measurement:x1357:r0:X_basis
+MX 7
+# QEC_ROLE ancilla_measurement:z4567:r0:Z_basis
+M 8
+# QEC_ROLE ancilla_measurement:z2367:r0:Z_basis
+M 9
+TICK
+# Reichardt Fig. 7 CSS-dual half: Z1357, X4567, X2367
+# QEC_ROLE ancilla_reset:z1357:r0:Z_basis
+R 7
+# QEC_ROLE ancilla_reset:x4567:r0:X_basis
+RX 8
+# QEC_ROLE ancilla_reset:x2367:r0:X_basis
+RX 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r0:reichardt_fig7:dual_half:step01:q5
+CX 4 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r0:reichardt_fig7:dual_half:step02:q7
+CX 8 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r0:reichardt_fig7:dual_half:step03:q6
+CX 9 5
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r0:reichardt_fig7:dual_half:step04:q1
+CX 0 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r0:reichardt_fig7:dual_half:step05:q5
+CX 8 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r0:reichardt_fig7:dual_half:step06:q2
+CX 9 1
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r0:reichardt_fig7:dual_half:step07:q3
+CX 2 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r0:reichardt_fig7:dual_half:step08:q4
+CX 8 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r0:reichardt_fig7:dual_half:step09:q7
+CX 9 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r0:reichardt_fig7:dual_half:step10:q7
+CX 6 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r0:reichardt_fig7:dual_half:step11:q6
+CX 8 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r0:reichardt_fig7:dual_half:step12:q3
+CX 9 2
+TICK
+# QEC_ROLE ancilla_measurement:z1357:r0:Z_basis
+M 7
+# QEC_ROLE ancilla_measurement:x4567:r0:X_basis
+MX 8
+# QEC_ROLE ancilla_measurement:x2367:r0:X_basis
+MX 9
+TICK
+
+# Round 1
+# Reichardt Fig. 7 drawn half: X1357, Z4567, Z2367
+# QEC_ROLE ancilla_reset:x1357:r1:X_basis
+RX 7
+# QEC_ROLE ancilla_reset:z4567:r1:Z_basis
+R 8
+# QEC_ROLE ancilla_reset:z2367:r1:Z_basis
+R 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r1:reichardt_fig7:drawn_half:step01:q5
+CX 7 4
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r1:reichardt_fig7:drawn_half:step02:q7
+CX 6 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r1:reichardt_fig7:drawn_half:step03:q6
+CX 5 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r1:reichardt_fig7:drawn_half:step04:q1
+CX 7 0
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r1:reichardt_fig7:drawn_half:step05:q5
+CX 4 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r1:reichardt_fig7:drawn_half:step06:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r1:reichardt_fig7:drawn_half:step07:q3
+CX 7 2
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r1:reichardt_fig7:drawn_half:step08:q4
+CX 3 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r1:reichardt_fig7:drawn_half:step09:q7
+CX 6 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r1:reichardt_fig7:drawn_half:step10:q7
+CX 7 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r1:reichardt_fig7:drawn_half:step11:q6
+CX 5 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r1:reichardt_fig7:drawn_half:step12:q3
+CX 2 9
+TICK
+# QEC_ROLE ancilla_measurement:x1357:r1:X_basis
+MX 7
+# QEC_ROLE ancilla_measurement:z4567:r1:Z_basis
+M 8
+# QEC_ROLE ancilla_measurement:z2367:r1:Z_basis
+M 9
+TICK
+# Reichardt Fig. 7 CSS-dual half: Z1357, X4567, X2367
+# QEC_ROLE ancilla_reset:z1357:r1:Z_basis
+R 7
+# QEC_ROLE ancilla_reset:x4567:r1:X_basis
+RX 8
+# QEC_ROLE ancilla_reset:x2367:r1:X_basis
+RX 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r1:reichardt_fig7:dual_half:step01:q5
+CX 4 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r1:reichardt_fig7:dual_half:step02:q7
+CX 8 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r1:reichardt_fig7:dual_half:step03:q6
+CX 9 5
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r1:reichardt_fig7:dual_half:step04:q1
+CX 0 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r1:reichardt_fig7:dual_half:step05:q5
+CX 8 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r1:reichardt_fig7:dual_half:step06:q2
+CX 9 1
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r1:reichardt_fig7:dual_half:step07:q3
+CX 2 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r1:reichardt_fig7:dual_half:step08:q4
+CX 8 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r1:reichardt_fig7:dual_half:step09:q7
+CX 9 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r1:reichardt_fig7:dual_half:step10:q7
+CX 6 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r1:reichardt_fig7:dual_half:step11:q6
+CX 8 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r1:reichardt_fig7:dual_half:step12:q3
+CX 9 2
+TICK
+# QEC_ROLE ancilla_measurement:z1357:r1:Z_basis
+M 7
+# QEC_ROLE ancilla_measurement:x4567:r1:X_basis
+MX 8
+# QEC_ROLE ancilla_measurement:x2367:r1:X_basis
+MX 9
+TICK
+DETECTOR(0,1) rec[-12] rec[-6]
+DETECTOR(1,1) rec[-11] rec[-5]
+DETECTOR(2,1) rec[-10] rec[-4]
+DETECTOR(3,1) rec[-9] rec[-3]
+DETECTOR(4,1) rec[-8] rec[-2]
+DETECTOR(5,1) rec[-7] rec[-1]
+
+# Round 2
+# Reichardt Fig. 7 drawn half: X1357, Z4567, Z2367
+# QEC_ROLE ancilla_reset:x1357:r2:X_basis
+RX 7
+# QEC_ROLE ancilla_reset:z4567:r2:Z_basis
+R 8
+# QEC_ROLE ancilla_reset:z2367:r2:Z_basis
+R 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r2:reichardt_fig7:drawn_half:step01:q5
+CX 7 4
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r2:reichardt_fig7:drawn_half:step02:q7
+CX 6 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r2:reichardt_fig7:drawn_half:step03:q6
+CX 5 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r2:reichardt_fig7:drawn_half:step04:q1
+CX 7 0
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r2:reichardt_fig7:drawn_half:step05:q5
+CX 4 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r2:reichardt_fig7:drawn_half:step06:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r2:reichardt_fig7:drawn_half:step07:q3
+CX 7 2
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r2:reichardt_fig7:drawn_half:step08:q4
+CX 3 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r2:reichardt_fig7:drawn_half:step09:q7
+CX 6 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r2:reichardt_fig7:drawn_half:step10:q7
+CX 7 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r2:reichardt_fig7:drawn_half:step11:q6
+CX 5 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r2:reichardt_fig7:drawn_half:step12:q3
+CX 2 9
+TICK
+# QEC_ROLE ancilla_measurement:x1357:r2:X_basis
+MX 7
+# QEC_ROLE ancilla_measurement:z4567:r2:Z_basis
+M 8
+# QEC_ROLE ancilla_measurement:z2367:r2:Z_basis
+M 9
+TICK
+# Reichardt Fig. 7 CSS-dual half: Z1357, X4567, X2367
+# QEC_ROLE ancilla_reset:z1357:r2:Z_basis
+R 7
+# QEC_ROLE ancilla_reset:x4567:r2:X_basis
+RX 8
+# QEC_ROLE ancilla_reset:x2367:r2:X_basis
+RX 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r2:reichardt_fig7:dual_half:step01:q5
+CX 4 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r2:reichardt_fig7:dual_half:step02:q7
+CX 8 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r2:reichardt_fig7:dual_half:step03:q6
+CX 9 5
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r2:reichardt_fig7:dual_half:step04:q1
+CX 0 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r2:reichardt_fig7:dual_half:step05:q5
+CX 8 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r2:reichardt_fig7:dual_half:step06:q2
+CX 9 1
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r2:reichardt_fig7:dual_half:step07:q3
+CX 2 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r2:reichardt_fig7:dual_half:step08:q4
+CX 8 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r2:reichardt_fig7:dual_half:step09:q7
+CX 9 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r2:reichardt_fig7:dual_half:step10:q7
+CX 6 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r2:reichardt_fig7:dual_half:step11:q6
+CX 8 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r2:reichardt_fig7:dual_half:step12:q3
+CX 9 2
+TICK
+# QEC_ROLE ancilla_measurement:z1357:r2:Z_basis
+M 7
+# QEC_ROLE ancilla_measurement:x4567:r2:X_basis
+MX 8
+# QEC_ROLE ancilla_measurement:x2367:r2:X_basis
+MX 9
+TICK
+DETECTOR(0,2) rec[-12] rec[-6]
+DETECTOR(1,2) rec[-11] rec[-5]
+DETECTOR(2,2) rec[-10] rec[-4]
+DETECTOR(3,2) rec[-9] rec[-3]
+DETECTOR(4,2) rec[-8] rec[-2]
+DETECTOR(5,2) rec[-7] rec[-1]
+
+# Round 3
+# Reichardt Fig. 7 drawn half: X1357, Z4567, Z2367
+# QEC_ROLE ancilla_reset:x1357:r3:X_basis
+RX 7
+# QEC_ROLE ancilla_reset:z4567:r3:Z_basis
+R 8
+# QEC_ROLE ancilla_reset:z2367:r3:Z_basis
+R 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r3:reichardt_fig7:drawn_half:step01:q5
+CX 7 4
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r3:reichardt_fig7:drawn_half:step02:q7
+CX 6 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r3:reichardt_fig7:drawn_half:step03:q6
+CX 5 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r3:reichardt_fig7:drawn_half:step04:q1
+CX 7 0
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r3:reichardt_fig7:drawn_half:step05:q5
+CX 4 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r3:reichardt_fig7:drawn_half:step06:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r3:reichardt_fig7:drawn_half:step07:q3
+CX 7 2
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r3:reichardt_fig7:drawn_half:step08:q4
+CX 3 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r3:reichardt_fig7:drawn_half:step09:q7
+CX 6 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r3:reichardt_fig7:drawn_half:step10:q7
+CX 7 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r3:reichardt_fig7:drawn_half:step11:q6
+CX 5 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r3:reichardt_fig7:drawn_half:step12:q3
+CX 2 9
+TICK
+# QEC_ROLE ancilla_measurement:x1357:r3:X_basis
+MX 7
+# QEC_ROLE ancilla_measurement:z4567:r3:Z_basis
+M 8
+# QEC_ROLE ancilla_measurement:z2367:r3:Z_basis
+M 9
+TICK
+# Reichardt Fig. 7 CSS-dual half: Z1357, X4567, X2367
+# QEC_ROLE ancilla_reset:z1357:r3:Z_basis
+R 7
+# QEC_ROLE ancilla_reset:x4567:r3:X_basis
+RX 8
+# QEC_ROLE ancilla_reset:x2367:r3:X_basis
+RX 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r3:reichardt_fig7:dual_half:step01:q5
+CX 4 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r3:reichardt_fig7:dual_half:step02:q7
+CX 8 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r3:reichardt_fig7:dual_half:step03:q6
+CX 9 5
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r3:reichardt_fig7:dual_half:step04:q1
+CX 0 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r3:reichardt_fig7:dual_half:step05:q5
+CX 8 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r3:reichardt_fig7:dual_half:step06:q2
+CX 9 1
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r3:reichardt_fig7:dual_half:step07:q3
+CX 2 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r3:reichardt_fig7:dual_half:step08:q4
+CX 8 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r3:reichardt_fig7:dual_half:step09:q7
+CX 9 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r3:reichardt_fig7:dual_half:step10:q7
+CX 6 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r3:reichardt_fig7:dual_half:step11:q6
+CX 8 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r3:reichardt_fig7:dual_half:step12:q3
+CX 9 2
+TICK
+# QEC_ROLE ancilla_measurement:z1357:r3:Z_basis
+M 7
+# QEC_ROLE ancilla_measurement:x4567:r3:X_basis
+MX 8
+# QEC_ROLE ancilla_measurement:x2367:r3:X_basis
+MX 9
+TICK
+DETECTOR(0,3) rec[-12] rec[-6]
+DETECTOR(1,3) rec[-11] rec[-5]
+DETECTOR(2,3) rec[-10] rec[-4]
+DETECTOR(3,3) rec[-9] rec[-3]
+DETECTOR(4,3) rec[-8] rec[-2]
+DETECTOR(5,3) rec[-7] rec[-1]
+
+# Round 4
+# Reichardt Fig. 7 drawn half: X1357, Z4567, Z2367
+# QEC_ROLE ancilla_reset:x1357:r4:X_basis
+RX 7
+# QEC_ROLE ancilla_reset:z4567:r4:Z_basis
+R 8
+# QEC_ROLE ancilla_reset:z2367:r4:Z_basis
+R 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r4:reichardt_fig7:drawn_half:step01:q5
+CX 7 4
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r4:reichardt_fig7:drawn_half:step02:q7
+CX 6 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r4:reichardt_fig7:drawn_half:step03:q6
+CX 5 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r4:reichardt_fig7:drawn_half:step04:q1
+CX 7 0
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r4:reichardt_fig7:drawn_half:step05:q5
+CX 4 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r4:reichardt_fig7:drawn_half:step06:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r4:reichardt_fig7:drawn_half:step07:q3
+CX 7 2
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r4:reichardt_fig7:drawn_half:step08:q4
+CX 3 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r4:reichardt_fig7:drawn_half:step09:q7
+CX 6 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r4:reichardt_fig7:drawn_half:step10:q7
+CX 7 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r4:reichardt_fig7:drawn_half:step11:q6
+CX 5 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r4:reichardt_fig7:drawn_half:step12:q3
+CX 2 9
+TICK
+# QEC_ROLE ancilla_measurement:x1357:r4:X_basis
+MX 7
+# QEC_ROLE ancilla_measurement:z4567:r4:Z_basis
+M 8
+# QEC_ROLE ancilla_measurement:z2367:r4:Z_basis
+M 9
+TICK
+# Reichardt Fig. 7 CSS-dual half: Z1357, X4567, X2367
+# QEC_ROLE ancilla_reset:z1357:r4:Z_basis
+R 7
+# QEC_ROLE ancilla_reset:x4567:r4:X_basis
+RX 8
+# QEC_ROLE ancilla_reset:x2367:r4:X_basis
+RX 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r4:reichardt_fig7:dual_half:step01:q5
+CX 4 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r4:reichardt_fig7:dual_half:step02:q7
+CX 8 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r4:reichardt_fig7:dual_half:step03:q6
+CX 9 5
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r4:reichardt_fig7:dual_half:step04:q1
+CX 0 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r4:reichardt_fig7:dual_half:step05:q5
+CX 8 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r4:reichardt_fig7:dual_half:step06:q2
+CX 9 1
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r4:reichardt_fig7:dual_half:step07:q3
+CX 2 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r4:reichardt_fig7:dual_half:step08:q4
+CX 8 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r4:reichardt_fig7:dual_half:step09:q7
+CX 9 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r4:reichardt_fig7:dual_half:step10:q7
+CX 6 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r4:reichardt_fig7:dual_half:step11:q6
+CX 8 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r4:reichardt_fig7:dual_half:step12:q3
+CX 9 2
+TICK
+# QEC_ROLE ancilla_measurement:z1357:r4:Z_basis
+M 7
+# QEC_ROLE ancilla_measurement:x4567:r4:X_basis
+MX 8
+# QEC_ROLE ancilla_measurement:x2367:r4:X_basis
+MX 9
+TICK
+DETECTOR(0,4) rec[-12] rec[-6]
+DETECTOR(1,4) rec[-11] rec[-5]
+DETECTOR(2,4) rec[-10] rec[-4]
+DETECTOR(3,4) rec[-9] rec[-3]
+DETECTOR(4,4) rec[-8] rec[-2]
+DETECTOR(5,4) rec[-7] rec[-1]
+
+# Round 5
+# Reichardt Fig. 7 drawn half: X1357, Z4567, Z2367
+# QEC_ROLE ancilla_reset:x1357:r5:X_basis
+RX 7
+# QEC_ROLE ancilla_reset:z4567:r5:Z_basis
+R 8
+# QEC_ROLE ancilla_reset:z2367:r5:Z_basis
+R 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r5:reichardt_fig7:drawn_half:step01:q5
+CX 7 4
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r5:reichardt_fig7:drawn_half:step02:q7
+CX 6 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r5:reichardt_fig7:drawn_half:step03:q6
+CX 5 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r5:reichardt_fig7:drawn_half:step04:q1
+CX 7 0
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r5:reichardt_fig7:drawn_half:step05:q5
+CX 4 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r5:reichardt_fig7:drawn_half:step06:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r5:reichardt_fig7:drawn_half:step07:q3
+CX 7 2
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r5:reichardt_fig7:drawn_half:step08:q4
+CX 3 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r5:reichardt_fig7:drawn_half:step09:q7
+CX 6 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r5:reichardt_fig7:drawn_half:step10:q7
+CX 7 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r5:reichardt_fig7:drawn_half:step11:q6
+CX 5 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r5:reichardt_fig7:drawn_half:step12:q3
+CX 2 9
+TICK
+# QEC_ROLE ancilla_measurement:x1357:r5:X_basis
+MX 7
+# QEC_ROLE ancilla_measurement:z4567:r5:Z_basis
+M 8
+# QEC_ROLE ancilla_measurement:z2367:r5:Z_basis
+M 9
+TICK
+# Reichardt Fig. 7 CSS-dual half: Z1357, X4567, X2367
+# QEC_ROLE ancilla_reset:z1357:r5:Z_basis
+R 7
+# QEC_ROLE ancilla_reset:x4567:r5:X_basis
+RX 8
+# QEC_ROLE ancilla_reset:x2367:r5:X_basis
+RX 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r5:reichardt_fig7:dual_half:step01:q5
+CX 4 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r5:reichardt_fig7:dual_half:step02:q7
+CX 8 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r5:reichardt_fig7:dual_half:step03:q6
+CX 9 5
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r5:reichardt_fig7:dual_half:step04:q1
+CX 0 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r5:reichardt_fig7:dual_half:step05:q5
+CX 8 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r5:reichardt_fig7:dual_half:step06:q2
+CX 9 1
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r5:reichardt_fig7:dual_half:step07:q3
+CX 2 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r5:reichardt_fig7:dual_half:step08:q4
+CX 8 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r5:reichardt_fig7:dual_half:step09:q7
+CX 9 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r5:reichardt_fig7:dual_half:step10:q7
+CX 6 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r5:reichardt_fig7:dual_half:step11:q6
+CX 8 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r5:reichardt_fig7:dual_half:step12:q3
+CX 9 2
+TICK
+# QEC_ROLE ancilla_measurement:z1357:r5:Z_basis
+M 7
+# QEC_ROLE ancilla_measurement:x4567:r5:X_basis
+MX 8
+# QEC_ROLE ancilla_measurement:x2367:r5:X_basis
+MX 9
+TICK
+DETECTOR(0,5) rec[-12] rec[-6]
+DETECTOR(1,5) rec[-11] rec[-5]
+DETECTOR(2,5) rec[-10] rec[-4]
+DETECTOR(3,5) rec[-9] rec[-3]
+DETECTOR(4,5) rec[-8] rec[-2]
+DETECTOR(5,5) rec[-7] rec[-1]
+
+# Round 6
+# Reichardt Fig. 7 drawn half: X1357, Z4567, Z2367
+# QEC_ROLE ancilla_reset:x1357:r6:X_basis
+RX 7
+# QEC_ROLE ancilla_reset:z4567:r6:Z_basis
+R 8
+# QEC_ROLE ancilla_reset:z2367:r6:Z_basis
+R 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r6:reichardt_fig7:drawn_half:step01:q5
+CX 7 4
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r6:reichardt_fig7:drawn_half:step02:q7
+CX 6 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r6:reichardt_fig7:drawn_half:step03:q6
+CX 5 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r6:reichardt_fig7:drawn_half:step04:q1
+CX 7 0
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r6:reichardt_fig7:drawn_half:step05:q5
+CX 4 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r6:reichardt_fig7:drawn_half:step06:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r6:reichardt_fig7:drawn_half:step07:q3
+CX 7 2
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r6:reichardt_fig7:drawn_half:step08:q4
+CX 3 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r6:reichardt_fig7:drawn_half:step09:q7
+CX 6 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r6:reichardt_fig7:drawn_half:step10:q7
+CX 7 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r6:reichardt_fig7:drawn_half:step11:q6
+CX 5 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r6:reichardt_fig7:drawn_half:step12:q3
+CX 2 9
+TICK
+# QEC_ROLE ancilla_measurement:x1357:r6:X_basis
+MX 7
+# QEC_ROLE ancilla_measurement:z4567:r6:Z_basis
+M 8
+# QEC_ROLE ancilla_measurement:z2367:r6:Z_basis
+M 9
+TICK
+# Reichardt Fig. 7 CSS-dual half: Z1357, X4567, X2367
+# QEC_ROLE ancilla_reset:z1357:r6:Z_basis
+R 7
+# QEC_ROLE ancilla_reset:x4567:r6:X_basis
+RX 8
+# QEC_ROLE ancilla_reset:x2367:r6:X_basis
+RX 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r6:reichardt_fig7:dual_half:step01:q5
+CX 4 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r6:reichardt_fig7:dual_half:step02:q7
+CX 8 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r6:reichardt_fig7:dual_half:step03:q6
+CX 9 5
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r6:reichardt_fig7:dual_half:step04:q1
+CX 0 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r6:reichardt_fig7:dual_half:step05:q5
+CX 8 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r6:reichardt_fig7:dual_half:step06:q2
+CX 9 1
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r6:reichardt_fig7:dual_half:step07:q3
+CX 2 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r6:reichardt_fig7:dual_half:step08:q4
+CX 8 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r6:reichardt_fig7:dual_half:step09:q7
+CX 9 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r6:reichardt_fig7:dual_half:step10:q7
+CX 6 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r6:reichardt_fig7:dual_half:step11:q6
+CX 8 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r6:reichardt_fig7:dual_half:step12:q3
+CX 9 2
+TICK
+# QEC_ROLE ancilla_measurement:z1357:r6:Z_basis
+M 7
+# QEC_ROLE ancilla_measurement:x4567:r6:X_basis
+MX 8
+# QEC_ROLE ancilla_measurement:x2367:r6:X_basis
+MX 9
+TICK
+DETECTOR(0,6) rec[-12] rec[-6]
+DETECTOR(1,6) rec[-11] rec[-5]
+DETECTOR(2,6) rec[-10] rec[-4]
+DETECTOR(3,6) rec[-9] rec[-3]
+DETECTOR(4,6) rec[-8] rec[-2]
+DETECTOR(5,6) rec[-7] rec[-1]
+
+# Round 7
+# Reichardt Fig. 7 drawn half: X1357, Z4567, Z2367
+# QEC_ROLE ancilla_reset:x1357:r7:X_basis
+RX 7
+# QEC_ROLE ancilla_reset:z4567:r7:Z_basis
+R 8
+# QEC_ROLE ancilla_reset:z2367:r7:Z_basis
+R 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r7:reichardt_fig7:drawn_half:step01:q5
+CX 7 4
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r7:reichardt_fig7:drawn_half:step02:q7
+CX 6 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r7:reichardt_fig7:drawn_half:step03:q6
+CX 5 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r7:reichardt_fig7:drawn_half:step04:q1
+CX 7 0
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r7:reichardt_fig7:drawn_half:step05:q5
+CX 4 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r7:reichardt_fig7:drawn_half:step06:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r7:reichardt_fig7:drawn_half:step07:q3
+CX 7 2
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r7:reichardt_fig7:drawn_half:step08:q4
+CX 3 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r7:reichardt_fig7:drawn_half:step09:q7
+CX 6 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r7:reichardt_fig7:drawn_half:step10:q7
+CX 7 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r7:reichardt_fig7:drawn_half:step11:q6
+CX 5 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r7:reichardt_fig7:drawn_half:step12:q3
+CX 2 9
+TICK
+# QEC_ROLE ancilla_measurement:x1357:r7:X_basis
+MX 7
+# QEC_ROLE ancilla_measurement:z4567:r7:Z_basis
+M 8
+# QEC_ROLE ancilla_measurement:z2367:r7:Z_basis
+M 9
+TICK
+# Reichardt Fig. 7 CSS-dual half: Z1357, X4567, X2367
+# QEC_ROLE ancilla_reset:z1357:r7:Z_basis
+R 7
+# QEC_ROLE ancilla_reset:x4567:r7:X_basis
+RX 8
+# QEC_ROLE ancilla_reset:x2367:r7:X_basis
+RX 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r7:reichardt_fig7:dual_half:step01:q5
+CX 4 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r7:reichardt_fig7:dual_half:step02:q7
+CX 8 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r7:reichardt_fig7:dual_half:step03:q6
+CX 9 5
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r7:reichardt_fig7:dual_half:step04:q1
+CX 0 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r7:reichardt_fig7:dual_half:step05:q5
+CX 8 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r7:reichardt_fig7:dual_half:step06:q2
+CX 9 1
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r7:reichardt_fig7:dual_half:step07:q3
+CX 2 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r7:reichardt_fig7:dual_half:step08:q4
+CX 8 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r7:reichardt_fig7:dual_half:step09:q7
+CX 9 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r7:reichardt_fig7:dual_half:step10:q7
+CX 6 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r7:reichardt_fig7:dual_half:step11:q6
+CX 8 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r7:reichardt_fig7:dual_half:step12:q3
+CX 9 2
+TICK
+# QEC_ROLE ancilla_measurement:z1357:r7:Z_basis
+M 7
+# QEC_ROLE ancilla_measurement:x4567:r7:X_basis
+MX 8
+# QEC_ROLE ancilla_measurement:x2367:r7:X_basis
+MX 9
+TICK
+DETECTOR(0,7) rec[-12] rec[-6]
+DETECTOR(1,7) rec[-11] rec[-5]
+DETECTOR(2,7) rec[-10] rec[-4]
+DETECTOR(3,7) rec[-9] rec[-3]
+DETECTOR(4,7) rec[-8] rec[-2]
+DETECTOR(5,7) rec[-7] rec[-1]
+
+# Round 8
+# Reichardt Fig. 7 drawn half: X1357, Z4567, Z2367
+# QEC_ROLE ancilla_reset:x1357:r8:X_basis
+RX 7
+# QEC_ROLE ancilla_reset:z4567:r8:Z_basis
+R 8
+# QEC_ROLE ancilla_reset:z2367:r8:Z_basis
+R 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r8:reichardt_fig7:drawn_half:step01:q5
+CX 7 4
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r8:reichardt_fig7:drawn_half:step02:q7
+CX 6 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r8:reichardt_fig7:drawn_half:step03:q6
+CX 5 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r8:reichardt_fig7:drawn_half:step04:q1
+CX 7 0
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r8:reichardt_fig7:drawn_half:step05:q5
+CX 4 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r8:reichardt_fig7:drawn_half:step06:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r8:reichardt_fig7:drawn_half:step07:q3
+CX 7 2
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r8:reichardt_fig7:drawn_half:step08:q4
+CX 3 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r8:reichardt_fig7:drawn_half:step09:q7
+CX 6 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r8:reichardt_fig7:drawn_half:step10:q7
+CX 7 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r8:reichardt_fig7:drawn_half:step11:q6
+CX 5 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r8:reichardt_fig7:drawn_half:step12:q3
+CX 2 9
+TICK
+# QEC_ROLE ancilla_measurement:x1357:r8:X_basis
+MX 7
+# QEC_ROLE ancilla_measurement:z4567:r8:Z_basis
+M 8
+# QEC_ROLE ancilla_measurement:z2367:r8:Z_basis
+M 9
+TICK
+# Reichardt Fig. 7 CSS-dual half: Z1357, X4567, X2367
+# QEC_ROLE ancilla_reset:z1357:r8:Z_basis
+R 7
+# QEC_ROLE ancilla_reset:x4567:r8:X_basis
+RX 8
+# QEC_ROLE ancilla_reset:x2367:r8:X_basis
+RX 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r8:reichardt_fig7:dual_half:step01:q5
+CX 4 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r8:reichardt_fig7:dual_half:step02:q7
+CX 8 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r8:reichardt_fig7:dual_half:step03:q6
+CX 9 5
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r8:reichardt_fig7:dual_half:step04:q1
+CX 0 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r8:reichardt_fig7:dual_half:step05:q5
+CX 8 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r8:reichardt_fig7:dual_half:step06:q2
+CX 9 1
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r8:reichardt_fig7:dual_half:step07:q3
+CX 2 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r8:reichardt_fig7:dual_half:step08:q4
+CX 8 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r8:reichardt_fig7:dual_half:step09:q7
+CX 9 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r8:reichardt_fig7:dual_half:step10:q7
+CX 6 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r8:reichardt_fig7:dual_half:step11:q6
+CX 8 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r8:reichardt_fig7:dual_half:step12:q3
+CX 9 2
+TICK
+# QEC_ROLE ancilla_measurement:z1357:r8:Z_basis
+M 7
+# QEC_ROLE ancilla_measurement:x4567:r8:X_basis
+MX 8
+# QEC_ROLE ancilla_measurement:x2367:r8:X_basis
+MX 9
+TICK
+DETECTOR(0,8) rec[-12] rec[-6]
+DETECTOR(1,8) rec[-11] rec[-5]
+DETECTOR(2,8) rec[-10] rec[-4]
+DETECTOR(3,8) rec[-9] rec[-3]
+DETECTOR(4,8) rec[-8] rec[-2]
+DETECTOR(5,8) rec[-7] rec[-1]
+
+# Round 9
+# Reichardt Fig. 7 drawn half: X1357, Z4567, Z2367
+# QEC_ROLE ancilla_reset:x1357:r9:X_basis
+RX 7
+# QEC_ROLE ancilla_reset:z4567:r9:Z_basis
+R 8
+# QEC_ROLE ancilla_reset:z2367:r9:Z_basis
+R 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r9:reichardt_fig7:drawn_half:step01:q5
+CX 7 4
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r9:reichardt_fig7:drawn_half:step02:q7
+CX 6 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r9:reichardt_fig7:drawn_half:step03:q6
+CX 5 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r9:reichardt_fig7:drawn_half:step04:q1
+CX 7 0
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r9:reichardt_fig7:drawn_half:step05:q5
+CX 4 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r9:reichardt_fig7:drawn_half:step06:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r9:reichardt_fig7:drawn_half:step07:q3
+CX 7 2
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r9:reichardt_fig7:drawn_half:step08:q4
+CX 3 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r9:reichardt_fig7:drawn_half:step09:q7
+CX 6 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r9:reichardt_fig7:drawn_half:step10:q7
+CX 7 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r9:reichardt_fig7:drawn_half:step11:q6
+CX 5 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r9:reichardt_fig7:drawn_half:step12:q3
+CX 2 9
+TICK
+# QEC_ROLE ancilla_measurement:x1357:r9:X_basis
+MX 7
+# QEC_ROLE ancilla_measurement:z4567:r9:Z_basis
+M 8
+# QEC_ROLE ancilla_measurement:z2367:r9:Z_basis
+M 9
+TICK
+# Reichardt Fig. 7 CSS-dual half: Z1357, X4567, X2367
+# QEC_ROLE ancilla_reset:z1357:r9:Z_basis
+R 7
+# QEC_ROLE ancilla_reset:x4567:r9:X_basis
+RX 8
+# QEC_ROLE ancilla_reset:x2367:r9:X_basis
+RX 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r9:reichardt_fig7:dual_half:step01:q5
+CX 4 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r9:reichardt_fig7:dual_half:step02:q7
+CX 8 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r9:reichardt_fig7:dual_half:step03:q6
+CX 9 5
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r9:reichardt_fig7:dual_half:step04:q1
+CX 0 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r9:reichardt_fig7:dual_half:step05:q5
+CX 8 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r9:reichardt_fig7:dual_half:step06:q2
+CX 9 1
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r9:reichardt_fig7:dual_half:step07:q3
+CX 2 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r9:reichardt_fig7:dual_half:step08:q4
+CX 8 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r9:reichardt_fig7:dual_half:step09:q7
+CX 9 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r9:reichardt_fig7:dual_half:step10:q7
+CX 6 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r9:reichardt_fig7:dual_half:step11:q6
+CX 8 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r9:reichardt_fig7:dual_half:step12:q3
+CX 9 2
+TICK
+# QEC_ROLE ancilla_measurement:z1357:r9:Z_basis
+M 7
+# QEC_ROLE ancilla_measurement:x4567:r9:X_basis
+MX 8
+# QEC_ROLE ancilla_measurement:x2367:r9:X_basis
+MX 9
+TICK
+DETECTOR(0,9) rec[-12] rec[-6]
+DETECTOR(1,9) rec[-11] rec[-5]
+DETECTOR(2,9) rec[-10] rec[-4]
+DETECTOR(3,9) rec[-9] rec[-3]
+DETECTOR(4,9) rec[-8] rec[-2]
+DETECTOR(5,9) rec[-7] rec[-1]
+
+# Round 10
+# Reichardt Fig. 7 drawn half: X1357, Z4567, Z2367
+# QEC_ROLE ancilla_reset:x1357:r10:X_basis
+RX 7
+# QEC_ROLE ancilla_reset:z4567:r10:Z_basis
+R 8
+# QEC_ROLE ancilla_reset:z2367:r10:Z_basis
+R 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r10:reichardt_fig7:drawn_half:step01:q5
+CX 7 4
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r10:reichardt_fig7:drawn_half:step02:q7
+CX 6 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r10:reichardt_fig7:drawn_half:step03:q6
+CX 5 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r10:reichardt_fig7:drawn_half:step04:q1
+CX 7 0
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r10:reichardt_fig7:drawn_half:step05:q5
+CX 4 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r10:reichardt_fig7:drawn_half:step06:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r10:reichardt_fig7:drawn_half:step07:q3
+CX 7 2
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r10:reichardt_fig7:drawn_half:step08:q4
+CX 3 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r10:reichardt_fig7:drawn_half:step09:q7
+CX 6 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r10:reichardt_fig7:drawn_half:step10:q7
+CX 7 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r10:reichardt_fig7:drawn_half:step11:q6
+CX 5 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r10:reichardt_fig7:drawn_half:step12:q3
+CX 2 9
+TICK
+# QEC_ROLE ancilla_measurement:x1357:r10:X_basis
+MX 7
+# QEC_ROLE ancilla_measurement:z4567:r10:Z_basis
+M 8
+# QEC_ROLE ancilla_measurement:z2367:r10:Z_basis
+M 9
+TICK
+# Reichardt Fig. 7 CSS-dual half: Z1357, X4567, X2367
+# QEC_ROLE ancilla_reset:z1357:r10:Z_basis
+R 7
+# QEC_ROLE ancilla_reset:x4567:r10:X_basis
+RX 8
+# QEC_ROLE ancilla_reset:x2367:r10:X_basis
+RX 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r10:reichardt_fig7:dual_half:step01:q5
+CX 4 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r10:reichardt_fig7:dual_half:step02:q7
+CX 8 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r10:reichardt_fig7:dual_half:step03:q6
+CX 9 5
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r10:reichardt_fig7:dual_half:step04:q1
+CX 0 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r10:reichardt_fig7:dual_half:step05:q5
+CX 8 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r10:reichardt_fig7:dual_half:step06:q2
+CX 9 1
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r10:reichardt_fig7:dual_half:step07:q3
+CX 2 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r10:reichardt_fig7:dual_half:step08:q4
+CX 8 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r10:reichardt_fig7:dual_half:step09:q7
+CX 9 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r10:reichardt_fig7:dual_half:step10:q7
+CX 6 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r10:reichardt_fig7:dual_half:step11:q6
+CX 8 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r10:reichardt_fig7:dual_half:step12:q3
+CX 9 2
+TICK
+# QEC_ROLE ancilla_measurement:z1357:r10:Z_basis
+M 7
+# QEC_ROLE ancilla_measurement:x4567:r10:X_basis
+MX 8
+# QEC_ROLE ancilla_measurement:x2367:r10:X_basis
+MX 9
+TICK
+DETECTOR(0,10) rec[-12] rec[-6]
+DETECTOR(1,10) rec[-11] rec[-5]
+DETECTOR(2,10) rec[-10] rec[-4]
+DETECTOR(3,10) rec[-9] rec[-3]
+DETECTOR(4,10) rec[-8] rec[-2]
+DETECTOR(5,10) rec[-7] rec[-1]
+
+# Round 11
+# Reichardt Fig. 7 drawn half: X1357, Z4567, Z2367
+# QEC_ROLE ancilla_reset:x1357:r11:X_basis
+RX 7
+# QEC_ROLE ancilla_reset:z4567:r11:Z_basis
+R 8
+# QEC_ROLE ancilla_reset:z2367:r11:Z_basis
+R 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r11:reichardt_fig7:drawn_half:step01:q5
+CX 7 4
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r11:reichardt_fig7:drawn_half:step02:q7
+CX 6 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r11:reichardt_fig7:drawn_half:step03:q6
+CX 5 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r11:reichardt_fig7:drawn_half:step04:q1
+CX 7 0
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r11:reichardt_fig7:drawn_half:step05:q5
+CX 4 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r11:reichardt_fig7:drawn_half:step06:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r11:reichardt_fig7:drawn_half:step07:q3
+CX 7 2
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r11:reichardt_fig7:drawn_half:step08:q4
+CX 3 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r11:reichardt_fig7:drawn_half:step09:q7
+CX 6 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r11:reichardt_fig7:drawn_half:step10:q7
+CX 7 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r11:reichardt_fig7:drawn_half:step11:q6
+CX 5 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r11:reichardt_fig7:drawn_half:step12:q3
+CX 2 9
+TICK
+# QEC_ROLE ancilla_measurement:x1357:r11:X_basis
+MX 7
+# QEC_ROLE ancilla_measurement:z4567:r11:Z_basis
+M 8
+# QEC_ROLE ancilla_measurement:z2367:r11:Z_basis
+M 9
+TICK
+# Reichardt Fig. 7 CSS-dual half: Z1357, X4567, X2367
+# QEC_ROLE ancilla_reset:z1357:r11:Z_basis
+R 7
+# QEC_ROLE ancilla_reset:x4567:r11:X_basis
+RX 8
+# QEC_ROLE ancilla_reset:x2367:r11:X_basis
+RX 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r11:reichardt_fig7:dual_half:step01:q5
+CX 4 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r11:reichardt_fig7:dual_half:step02:q7
+CX 8 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r11:reichardt_fig7:dual_half:step03:q6
+CX 9 5
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r11:reichardt_fig7:dual_half:step04:q1
+CX 0 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r11:reichardt_fig7:dual_half:step05:q5
+CX 8 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r11:reichardt_fig7:dual_half:step06:q2
+CX 9 1
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r11:reichardt_fig7:dual_half:step07:q3
+CX 2 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r11:reichardt_fig7:dual_half:step08:q4
+CX 8 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r11:reichardt_fig7:dual_half:step09:q7
+CX 9 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r11:reichardt_fig7:dual_half:step10:q7
+CX 6 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r11:reichardt_fig7:dual_half:step11:q6
+CX 8 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r11:reichardt_fig7:dual_half:step12:q3
+CX 9 2
+TICK
+# QEC_ROLE ancilla_measurement:z1357:r11:Z_basis
+M 7
+# QEC_ROLE ancilla_measurement:x4567:r11:X_basis
+MX 8
+# QEC_ROLE ancilla_measurement:x2367:r11:X_basis
+MX 9
+TICK
+DETECTOR(0,11) rec[-12] rec[-6]
+DETECTOR(1,11) rec[-11] rec[-5]
+DETECTOR(2,11) rec[-10] rec[-4]
+DETECTOR(3,11) rec[-9] rec[-3]
+DETECTOR(4,11) rec[-8] rec[-2]
+DETECTOR(5,11) rec[-7] rec[-1]
+
+# Round 12
+# Reichardt Fig. 7 drawn half: X1357, Z4567, Z2367
+# QEC_ROLE ancilla_reset:x1357:r12:X_basis
+RX 7
+# QEC_ROLE ancilla_reset:z4567:r12:Z_basis
+R 8
+# QEC_ROLE ancilla_reset:z2367:r12:Z_basis
+R 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r12:reichardt_fig7:drawn_half:step01:q5
+CX 7 4
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r12:reichardt_fig7:drawn_half:step02:q7
+CX 6 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r12:reichardt_fig7:drawn_half:step03:q6
+CX 5 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r12:reichardt_fig7:drawn_half:step04:q1
+CX 7 0
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r12:reichardt_fig7:drawn_half:step05:q5
+CX 4 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r12:reichardt_fig7:drawn_half:step06:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r12:reichardt_fig7:drawn_half:step07:q3
+CX 7 2
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r12:reichardt_fig7:drawn_half:step08:q4
+CX 3 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r12:reichardt_fig7:drawn_half:step09:q7
+CX 6 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r12:reichardt_fig7:drawn_half:step10:q7
+CX 7 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r12:reichardt_fig7:drawn_half:step11:q6
+CX 5 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r12:reichardt_fig7:drawn_half:step12:q3
+CX 2 9
+TICK
+# QEC_ROLE ancilla_measurement:x1357:r12:X_basis
+MX 7
+# QEC_ROLE ancilla_measurement:z4567:r12:Z_basis
+M 8
+# QEC_ROLE ancilla_measurement:z2367:r12:Z_basis
+M 9
+TICK
+# Reichardt Fig. 7 CSS-dual half: Z1357, X4567, X2367
+# QEC_ROLE ancilla_reset:z1357:r12:Z_basis
+R 7
+# QEC_ROLE ancilla_reset:x4567:r12:X_basis
+RX 8
+# QEC_ROLE ancilla_reset:x2367:r12:X_basis
+RX 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r12:reichardt_fig7:dual_half:step01:q5
+CX 4 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r12:reichardt_fig7:dual_half:step02:q7
+CX 8 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r12:reichardt_fig7:dual_half:step03:q6
+CX 9 5
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r12:reichardt_fig7:dual_half:step04:q1
+CX 0 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r12:reichardt_fig7:dual_half:step05:q5
+CX 8 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r12:reichardt_fig7:dual_half:step06:q2
+CX 9 1
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r12:reichardt_fig7:dual_half:step07:q3
+CX 2 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r12:reichardt_fig7:dual_half:step08:q4
+CX 8 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r12:reichardt_fig7:dual_half:step09:q7
+CX 9 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r12:reichardt_fig7:dual_half:step10:q7
+CX 6 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r12:reichardt_fig7:dual_half:step11:q6
+CX 8 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r12:reichardt_fig7:dual_half:step12:q3
+CX 9 2
+TICK
+# QEC_ROLE ancilla_measurement:z1357:r12:Z_basis
+M 7
+# QEC_ROLE ancilla_measurement:x4567:r12:X_basis
+MX 8
+# QEC_ROLE ancilla_measurement:x2367:r12:X_basis
+MX 9
+TICK
+DETECTOR(0,12) rec[-12] rec[-6]
+DETECTOR(1,12) rec[-11] rec[-5]
+DETECTOR(2,12) rec[-10] rec[-4]
+DETECTOR(3,12) rec[-9] rec[-3]
+DETECTOR(4,12) rec[-8] rec[-2]
+DETECTOR(5,12) rec[-7] rec[-1]
+
+# Round 13
+# Reichardt Fig. 7 drawn half: X1357, Z4567, Z2367
+# QEC_ROLE ancilla_reset:x1357:r13:X_basis
+RX 7
+# QEC_ROLE ancilla_reset:z4567:r13:Z_basis
+R 8
+# QEC_ROLE ancilla_reset:z2367:r13:Z_basis
+R 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r13:reichardt_fig7:drawn_half:step01:q5
+CX 7 4
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r13:reichardt_fig7:drawn_half:step02:q7
+CX 6 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r13:reichardt_fig7:drawn_half:step03:q6
+CX 5 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r13:reichardt_fig7:drawn_half:step04:q1
+CX 7 0
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r13:reichardt_fig7:drawn_half:step05:q5
+CX 4 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r13:reichardt_fig7:drawn_half:step06:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r13:reichardt_fig7:drawn_half:step07:q3
+CX 7 2
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r13:reichardt_fig7:drawn_half:step08:q4
+CX 3 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r13:reichardt_fig7:drawn_half:step09:q7
+CX 6 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r13:reichardt_fig7:drawn_half:step10:q7
+CX 7 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r13:reichardt_fig7:drawn_half:step11:q6
+CX 5 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r13:reichardt_fig7:drawn_half:step12:q3
+CX 2 9
+TICK
+# QEC_ROLE ancilla_measurement:x1357:r13:X_basis
+MX 7
+# QEC_ROLE ancilla_measurement:z4567:r13:Z_basis
+M 8
+# QEC_ROLE ancilla_measurement:z2367:r13:Z_basis
+M 9
+TICK
+# Reichardt Fig. 7 CSS-dual half: Z1357, X4567, X2367
+# QEC_ROLE ancilla_reset:z1357:r13:Z_basis
+R 7
+# QEC_ROLE ancilla_reset:x4567:r13:X_basis
+RX 8
+# QEC_ROLE ancilla_reset:x2367:r13:X_basis
+RX 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r13:reichardt_fig7:dual_half:step01:q5
+CX 4 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r13:reichardt_fig7:dual_half:step02:q7
+CX 8 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r13:reichardt_fig7:dual_half:step03:q6
+CX 9 5
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r13:reichardt_fig7:dual_half:step04:q1
+CX 0 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r13:reichardt_fig7:dual_half:step05:q5
+CX 8 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r13:reichardt_fig7:dual_half:step06:q2
+CX 9 1
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r13:reichardt_fig7:dual_half:step07:q3
+CX 2 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r13:reichardt_fig7:dual_half:step08:q4
+CX 8 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r13:reichardt_fig7:dual_half:step09:q7
+CX 9 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r13:reichardt_fig7:dual_half:step10:q7
+CX 6 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r13:reichardt_fig7:dual_half:step11:q6
+CX 8 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r13:reichardt_fig7:dual_half:step12:q3
+CX 9 2
+TICK
+# QEC_ROLE ancilla_measurement:z1357:r13:Z_basis
+M 7
+# QEC_ROLE ancilla_measurement:x4567:r13:X_basis
+MX 8
+# QEC_ROLE ancilla_measurement:x2367:r13:X_basis
+MX 9
+TICK
+DETECTOR(0,13) rec[-12] rec[-6]
+DETECTOR(1,13) rec[-11] rec[-5]
+DETECTOR(2,13) rec[-10] rec[-4]
+DETECTOR(3,13) rec[-9] rec[-3]
+DETECTOR(4,13) rec[-8] rec[-2]
+DETECTOR(5,13) rec[-7] rec[-1]
+
+# Round 14
+# Reichardt Fig. 7 drawn half: X1357, Z4567, Z2367
+# QEC_ROLE ancilla_reset:x1357:r14:X_basis
+RX 7
+# QEC_ROLE ancilla_reset:z4567:r14:Z_basis
+R 8
+# QEC_ROLE ancilla_reset:z2367:r14:Z_basis
+R 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r14:reichardt_fig7:drawn_half:step01:q5
+CX 7 4
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r14:reichardt_fig7:drawn_half:step02:q7
+CX 6 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r14:reichardt_fig7:drawn_half:step03:q6
+CX 5 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r14:reichardt_fig7:drawn_half:step04:q1
+CX 7 0
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r14:reichardt_fig7:drawn_half:step05:q5
+CX 4 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r14:reichardt_fig7:drawn_half:step06:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r14:reichardt_fig7:drawn_half:step07:q3
+CX 7 2
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r14:reichardt_fig7:drawn_half:step08:q4
+CX 3 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r14:reichardt_fig7:drawn_half:step09:q7
+CX 6 9
+TICK
+# QEC_ROLE data_ancilla_coupling:x1357:r14:reichardt_fig7:drawn_half:step10:q7
+CX 7 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z4567:r14:reichardt_fig7:drawn_half:step11:q6
+CX 5 8
+TICK
+# QEC_ROLE data_ancilla_coupling:z2367:r14:reichardt_fig7:drawn_half:step12:q3
+CX 2 9
+TICK
+# QEC_ROLE ancilla_measurement:x1357:r14:X_basis
+MX 7
+# QEC_ROLE ancilla_measurement:z4567:r14:Z_basis
+M 8
+# QEC_ROLE ancilla_measurement:z2367:r14:Z_basis
+M 9
+TICK
+# Reichardt Fig. 7 CSS-dual half: Z1357, X4567, X2367
+# QEC_ROLE ancilla_reset:z1357:r14:Z_basis
+R 7
+# QEC_ROLE ancilla_reset:x4567:r14:X_basis
+RX 8
+# QEC_ROLE ancilla_reset:x2367:r14:X_basis
+RX 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r14:reichardt_fig7:dual_half:step01:q5
+CX 4 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r14:reichardt_fig7:dual_half:step02:q7
+CX 8 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r14:reichardt_fig7:dual_half:step03:q6
+CX 9 5
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r14:reichardt_fig7:dual_half:step04:q1
+CX 0 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r14:reichardt_fig7:dual_half:step05:q5
+CX 8 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r14:reichardt_fig7:dual_half:step06:q2
+CX 9 1
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r14:reichardt_fig7:dual_half:step07:q3
+CX 2 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r14:reichardt_fig7:dual_half:step08:q4
+CX 8 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r14:reichardt_fig7:dual_half:step09:q7
+CX 9 6
+TICK
+# QEC_ROLE data_ancilla_coupling:z1357:r14:reichardt_fig7:dual_half:step10:q7
+CX 6 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x4567:r14:reichardt_fig7:dual_half:step11:q6
+CX 8 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x2367:r14:reichardt_fig7:dual_half:step12:q3
+CX 9 2
+TICK
+# QEC_ROLE ancilla_measurement:z1357:r14:Z_basis
+M 7
+# QEC_ROLE ancilla_measurement:x4567:r14:X_basis
+MX 8
+# QEC_ROLE ancilla_measurement:x2367:r14:X_basis
+MX 9
+TICK
+DETECTOR(0,14) rec[-12] rec[-6]
+DETECTOR(1,14) rec[-11] rec[-5]
+DETECTOR(2,14) rec[-10] rec[-4]
+DETECTOR(3,14) rec[-9] rec[-3]
+DETECTOR(4,14) rec[-8] rec[-2]
+DETECTOR(5,14) rec[-7] rec[-1]
+
+# Final Z-basis data measurement
+# QEC_ROLE final_data_measurement:Z_basis
+M 0 1 2 3 4 5 6
+DETECTOR(0,15) rec[-4] rec[-3] rec[-2] rec[-1] rec[-12]
+DETECTOR(1,15) rec[-6] rec[-5] rec[-2] rec[-1] rec[-11]
+DETECTOR(2,15) rec[-7] rec[-5] rec[-3] rec[-1] rec[-10]
+OBSERVABLE_INCLUDE(0) rec[-7] rec[-6] rec[-5] rec[-4] rec[-3] rec[-2] rec[-1]

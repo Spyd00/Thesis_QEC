@@ -1,0 +1,52 @@
+{
+  "seed": 1234,
+  "sweep_physical_error_rate": true,
+  "baseline_noise": {},
+  "direct_metrics": {
+    "enabled": true,
+    "shots": 5000,
+    "silent_weight_cutoff": 0,
+    "max_autocorr_lag": 10
+  },
+  "sinter": {
+    "enabled": false,
+    "num_workers": 2,
+    "decoders": [
+      "pymatching"
+    ],
+    "max_shots": 10000,
+    "max_errors": 200
+  },
+  "experiments": [
+    {
+      "label": "baseline",
+      "role": "none",
+      "sec_variant": "final_shor_liou_lai_shared_flag",
+      "family": "shor",
+      "rounds": 15,
+      "basis": "z",
+      "template_path": "circuits/final_sec_templates/shor_liou_lai_shared_flag_z_memory_r15.stim",
+      "physical_error_rates": [
+        0.001
+      ]
+    },
+    {
+      "label": "fault",
+      "role": "ancilla_measurement:z0",
+      "sec_variant": "final_shor_liou_lai_shared_flag",
+      "family": "shor",
+      "rounds": 15,
+      "basis": "z",
+      "template_path": "circuits/final_sec_templates/shor_liou_lai_shared_flag_z_memory_r15.stim",
+      "physical_error_rates": [
+        0.001
+      ],
+      "fault": {
+        "role": "ancilla_measurement:z0",
+        "probability": 0.5,
+        "pauli": "X",
+        "mode": "before"
+      }
+    }
+  ]
+}

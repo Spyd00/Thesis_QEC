@@ -1,0 +1,264 @@
+{
+  "seed": 2234,
+  "sweep_physical_error_rate": true,
+  "baseline_noise": {},
+  "direct_metrics": {
+    "enabled": true,
+    "shots": 50000,
+    "silent_weight_cutoff": 0,
+    "max_autocorr_lag": 20
+  },
+  "sinter": {
+    "enabled": true,
+    "num_workers": 4,
+    "decoders": [
+      "pymatching"
+    ],
+    "max_shots": 200000,
+    "max_errors": 2000
+  },
+  "experiments": [
+    {
+      "sec_variant": "final_surface_stim_rotated",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [
+        0.001
+      ],
+      "label": "baseline",
+      "role": "none"
+    },
+    {
+      "sec_variant": "final_surface_stim_rotated",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [
+        0.001
+      ],
+      "label": "fault",
+      "role": "reset_qubit_1_flip",
+      "surface_location_fault": {
+        "match_gates": [
+          "R",
+          "RX"
+        ],
+        "target_qubit": 1,
+        "mode": "after",
+        "noise_gate": "X_ERROR",
+        "apply_to": "all_matches",
+        "probability": 0.0001
+      }
+    },
+    {
+      "sec_variant": "final_surface_stim_rotated",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [
+        0.001
+      ],
+      "label": "fault",
+      "role": "reset_qubit_1_flip",
+      "surface_location_fault": {
+        "match_gates": [
+          "R",
+          "RX"
+        ],
+        "target_qubit": 1,
+        "mode": "after",
+        "noise_gate": "X_ERROR",
+        "apply_to": "all_matches",
+        "probability": 0.0003
+      }
+    },
+    {
+      "sec_variant": "final_surface_stim_rotated",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [
+        0.001
+      ],
+      "label": "fault",
+      "role": "reset_qubit_1_flip",
+      "surface_location_fault": {
+        "match_gates": [
+          "R",
+          "RX"
+        ],
+        "target_qubit": 1,
+        "mode": "after",
+        "noise_gate": "X_ERROR",
+        "apply_to": "all_matches",
+        "probability": 0.001
+      }
+    },
+    {
+      "sec_variant": "final_surface_stim_rotated",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [
+        0.001
+      ],
+      "label": "fault",
+      "role": "reset_qubit_1_flip",
+      "surface_location_fault": {
+        "match_gates": [
+          "R",
+          "RX"
+        ],
+        "target_qubit": 1,
+        "mode": "after",
+        "noise_gate": "X_ERROR",
+        "apply_to": "all_matches",
+        "probability": 0.002
+      }
+    },
+    {
+      "sec_variant": "final_surface_stim_rotated",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [
+        0.001
+      ],
+      "label": "fault",
+      "role": "reset_qubit_1_flip",
+      "surface_location_fault": {
+        "match_gates": [
+          "R",
+          "RX"
+        ],
+        "target_qubit": 1,
+        "mode": "after",
+        "noise_gate": "X_ERROR",
+        "apply_to": "all_matches",
+        "probability": 0.003
+      }
+    },
+    {
+      "sec_variant": "final_surface_stim_rotated",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [
+        0.001
+      ],
+      "label": "fault",
+      "role": "reset_qubit_1_flip",
+      "surface_location_fault": {
+        "match_gates": [
+          "R",
+          "RX"
+        ],
+        "target_qubit": 1,
+        "mode": "after",
+        "noise_gate": "X_ERROR",
+        "apply_to": "all_matches",
+        "probability": 0.005
+      }
+    },
+    {
+      "sec_variant": "final_surface_stim_rotated",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [
+        0.001
+      ],
+      "label": "fault",
+      "role": "reset_qubit_1_flip",
+      "surface_location_fault": {
+        "match_gates": [
+          "R",
+          "RX"
+        ],
+        "target_qubit": 1,
+        "mode": "after",
+        "noise_gate": "X_ERROR",
+        "apply_to": "all_matches",
+        "probability": 0.01
+      }
+    },
+    {
+      "sec_variant": "final_surface_stim_rotated",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [
+        0.001
+      ],
+      "label": "fault",
+      "role": "reset_qubit_1_flip",
+      "surface_location_fault": {
+        "match_gates": [
+          "R",
+          "RX"
+        ],
+        "target_qubit": 1,
+        "mode": "after",
+        "noise_gate": "X_ERROR",
+        "apply_to": "all_matches",
+        "probability": 0.02
+      }
+    },
+    {
+      "sec_variant": "final_surface_stim_rotated",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [
+        0.001
+      ],
+      "label": "fault",
+      "role": "reset_qubit_1_flip",
+      "surface_location_fault": {
+        "match_gates": [
+          "R",
+          "RX"
+        ],
+        "target_qubit": 1,
+        "mode": "after",
+        "noise_gate": "X_ERROR",
+        "apply_to": "all_matches",
+        "probability": 0.03
+      }
+    },
+    {
+      "sec_variant": "final_surface_stim_rotated",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [
+        0.001
+      ],
+      "label": "fault",
+      "role": "reset_qubit_1_flip",
+      "surface_location_fault": {
+        "match_gates": [
+          "R",
+          "RX"
+        ],
+        "target_qubit": 1,
+        "mode": "after",
+        "noise_gate": "X_ERROR",
+        "apply_to": "all_matches",
+        "probability": 0.05
+      }
+    }
+  ]
+}

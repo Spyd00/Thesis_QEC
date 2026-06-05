@@ -1,0 +1,13 @@
+basis,conditional_silent_failure_rate,decoder,decoder_kind,detector_event_rate_max,detector_event_rate_mean,distance,experiment_index,family,label,logical_error_rate,logical_error_rate_per_cycle,mean_detector_weight,mismatch_difference_wrong_minus_matched,mismatch_ratio_wrong_over_matched,p,physical_error_rate,role,rounds,sec_variant,shots,silent_failure_rate,template_path
+x,0.0,matched,matched,0.02022,0.013623,3,0,surface,baseline,0.00402,0.00026850407435630164,1.63476,0.0,1.0,0.001,0.001,none,15,final_surface_stim_rotated,50000,0.0,
+x,0.0,baseline_wrong,baseline_wrong,0.02022,0.013623,3,0,surface,baseline,0.00402,0.00026850407435630164,1.63476,0.0,1.0,0.001,0.001,none,15,final_surface_stim_rotated,50000,0.0,
+x,0.0,matched,matched,0.01988,0.013856166666666666,3,1,surface,fault,0.00424,0.0002832275028102904,1.66274,0.0,1.0,0.001,0.001,cx_pair_2_3_depol2,15,final_surface_stim_rotated,50000,0.0,
+x,0.0,baseline_wrong,baseline_wrong,0.01988,0.013856166666666666,3,1,surface,fault,0.00424,0.0002832275028102904,1.66274,0.0,1.0,0.001,0.001,cx_pair_2_3_depol2,15,final_surface_stim_rotated,50000,0.0,
+x,0.0,matched,matched,0.0198,0.013971666666666667,3,2,surface,fault,0.00404,0.0002698424424152357,1.6766,0.0,1.0,0.001,0.001,cx_pair_2_3_depol2,15,final_surface_stim_rotated,50000,0.0,
+x,0.0,baseline_wrong,baseline_wrong,0.0198,0.013971666666666667,3,2,surface,fault,0.00404,0.0002698424424152357,1.6766,0.0,1.0,0.001,0.001,cx_pair_2_3_depol2,15,final_surface_stim_rotated,50000,0.0,
+x,0.0,matched,matched,0.02128,0.0144295,3,3,surface,fault,0.0049,0.00032741601174302026,1.73154,0.0,1.0,0.001,0.001,cx_pair_2_3_depol2,15,final_surface_stim_rotated,50000,0.0,
+x,0.0,baseline_wrong,baseline_wrong,0.02128,0.0144295,3,3,surface,fault,0.0049,0.00032741601174302026,1.73154,0.0,1.0,0.001,0.001,cx_pair_2_3_depol2,15,final_surface_stim_rotated,50000,0.0,
+x,0.0,matched,matched,0.02382,0.016072,3,4,surface,fault,0.005,0.0003341136265095912,1.92864,0.0017000000000000001,1.34,0.001,0.001,cx_pair_2_3_depol2,15,final_surface_stim_rotated,50000,0.0,
+x,0.0,baseline_wrong,baseline_wrong,0.02382,0.016072,3,4,surface,fault,0.0067,0.0004480693043419359,1.92864,0.0017000000000000001,1.34,0.001,0.001,cx_pair_2_3_depol2,15,final_surface_stim_rotated,50000,0.0,
+x,0.0,matched,matched,0.04392,0.0211,3,5,surface,fault,0.00628,0.0004198986277871297,2.532,0.004900000000000001,1.7802547770700639,0.001,0.001,cx_pair_2_3_depol2,15,final_surface_stim_rotated,50000,0.0,
+x,0.0,baseline_wrong,baseline_wrong,0.04392,0.0211,3,5,surface,fault,0.01118,0.0007492502348300789,2.532,0.004900000000000001,1.7802547770700639,0.001,0.001,cx_pair_2_3_depol2,15,final_surface_stim_rotated,50000,0.0,

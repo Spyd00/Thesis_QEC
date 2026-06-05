@@ -1,0 +1,47 @@
+{
+  "seed": 1234,
+  "sweep_physical_error_rate": true,
+  "baseline_noise": {},
+  "direct_metrics": {
+    "enabled": true,
+    "shots": 5000,
+    "silent_weight_cutoff": 0,
+    "max_autocorr_lag": 10
+  },
+  "sinter": {
+    "enabled": false,
+    "num_workers": 2,
+    "decoders": ["pymatching"],
+    "max_shots": 10000,
+    "max_errors": 200
+  },
+  "experiments": [
+    {
+      "label": "baseline",
+      "role": "none",
+      "sec_variant": "final_surface_stim_rotated",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [0.001]
+    },
+    {
+      "label": "fault",
+      "role": "measurement_layer_readout_bias",
+      "sec_variant": "final_surface_stim_rotated",
+      "family": "surface",
+      "distance": 3,
+      "rounds": 15,
+      "basis": "x",
+      "physical_error_rates": [0.001],
+      "fault": {
+        "mode": "before",
+        "match_gates": ["M", "MR"],
+        "noise_gate": "X_ERROR",
+        "probability": 0.01,
+        "target_qubit": null
+      }
+    }
+  ]
+}

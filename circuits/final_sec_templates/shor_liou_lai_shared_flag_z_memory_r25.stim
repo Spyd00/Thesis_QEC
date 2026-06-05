@@ -1,0 +1,3455 @@
+# Shor [[9,1,3]] Z-memory SEC template
+# Paper source: Liou and Lai, Phys. Rev. A 107, 022614 (2023), Fig. 4
+# Paper qubits 1..9 are Stim qubits 0..8; ancillas m1..m8,f1 are Stim qubits 9..17.
+# No noise is included; use QEC_ROLE comments as fault-injection anchors.
+
+QUBIT_COORDS(0, 0) 0
+QUBIT_COORDS(1, 0) 1
+QUBIT_COORDS(2, 0) 2
+QUBIT_COORDS(0, 1) 3
+QUBIT_COORDS(1, 1) 4
+QUBIT_COORDS(2, 1) 5
+QUBIT_COORDS(0, 2) 6
+QUBIT_COORDS(1, 2) 7
+QUBIT_COORDS(2, 2) 8
+QUBIT_COORDS(3.5, 0) 9
+QUBIT_COORDS(3.5, 1) 10
+QUBIT_COORDS(3.5, 2) 11
+QUBIT_COORDS(3.5, 3) 12
+QUBIT_COORDS(3.5, 4) 13
+QUBIT_COORDS(3.5, 5) 14
+QUBIT_COORDS(5, 0) 15
+QUBIT_COORDS(5, 1) 16
+QUBIT_COORDS(5, 2) 17
+
+# Initial data preparation for Z-memory experiment
+# QEC_ROLE data_reset:all:Z_memory
+R 0 1 2 3 4 5 6 7 8
+TICK
+# Round 0
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r0:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r0:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r0:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r0:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r0:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r0:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r0:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r0:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r0:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r0:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r0:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r0:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r0:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r0:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r0:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r0:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r0:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r0:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r0:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r0:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r0:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r0:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r0:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r0:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r0:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r0:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r0:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r0:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r0:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r0:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r0:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r0:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r0:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r0:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r0:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r0:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r0:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r0:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r0:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r0:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r0:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r0:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r0:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r0:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r0:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r0:Z_basis
+M 17
+TICK
+DETECTOR(8,0,1) rec[-1]
+
+# Round 1
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r1:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r1:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r1:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r1:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r1:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r1:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r1:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r1:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r1:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r1:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r1:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r1:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r1:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r1:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r1:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r1:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r1:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r1:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r1:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r1:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r1:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r1:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r1:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r1:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r1:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r1:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r1:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r1:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r1:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r1:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r1:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r1:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r1:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r1:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r1:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r1:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r1:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r1:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r1:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r1:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r1:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r1:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r1:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r1:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r1:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r1:Z_basis
+M 17
+TICK
+DETECTOR(0,1) rec[-18] rec[-9]
+DETECTOR(1,1) rec[-17] rec[-8]
+DETECTOR(2,1) rec[-16] rec[-7]
+DETECTOR(3,1) rec[-15] rec[-6]
+DETECTOR(4,1) rec[-14] rec[-5]
+DETECTOR(5,1) rec[-13] rec[-4]
+DETECTOR(6,1) rec[-12] rec[-3]
+DETECTOR(7,1) rec[-11] rec[-2]
+DETECTOR(8,1,1) rec[-1]
+
+# Round 2
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r2:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r2:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r2:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r2:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r2:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r2:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r2:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r2:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r2:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r2:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r2:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r2:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r2:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r2:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r2:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r2:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r2:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r2:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r2:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r2:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r2:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r2:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r2:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r2:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r2:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r2:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r2:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r2:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r2:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r2:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r2:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r2:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r2:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r2:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r2:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r2:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r2:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r2:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r2:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r2:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r2:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r2:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r2:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r2:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r2:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r2:Z_basis
+M 17
+TICK
+DETECTOR(0,2) rec[-18] rec[-9]
+DETECTOR(1,2) rec[-17] rec[-8]
+DETECTOR(2,2) rec[-16] rec[-7]
+DETECTOR(3,2) rec[-15] rec[-6]
+DETECTOR(4,2) rec[-14] rec[-5]
+DETECTOR(5,2) rec[-13] rec[-4]
+DETECTOR(6,2) rec[-12] rec[-3]
+DETECTOR(7,2) rec[-11] rec[-2]
+DETECTOR(8,2,1) rec[-1]
+
+# Round 3
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r3:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r3:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r3:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r3:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r3:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r3:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r3:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r3:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r3:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r3:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r3:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r3:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r3:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r3:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r3:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r3:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r3:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r3:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r3:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r3:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r3:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r3:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r3:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r3:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r3:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r3:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r3:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r3:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r3:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r3:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r3:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r3:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r3:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r3:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r3:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r3:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r3:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r3:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r3:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r3:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r3:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r3:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r3:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r3:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r3:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r3:Z_basis
+M 17
+TICK
+DETECTOR(0,3) rec[-18] rec[-9]
+DETECTOR(1,3) rec[-17] rec[-8]
+DETECTOR(2,3) rec[-16] rec[-7]
+DETECTOR(3,3) rec[-15] rec[-6]
+DETECTOR(4,3) rec[-14] rec[-5]
+DETECTOR(5,3) rec[-13] rec[-4]
+DETECTOR(6,3) rec[-12] rec[-3]
+DETECTOR(7,3) rec[-11] rec[-2]
+DETECTOR(8,3,1) rec[-1]
+
+# Round 4
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r4:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r4:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r4:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r4:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r4:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r4:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r4:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r4:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r4:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r4:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r4:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r4:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r4:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r4:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r4:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r4:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r4:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r4:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r4:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r4:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r4:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r4:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r4:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r4:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r4:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r4:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r4:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r4:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r4:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r4:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r4:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r4:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r4:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r4:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r4:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r4:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r4:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r4:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r4:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r4:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r4:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r4:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r4:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r4:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r4:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r4:Z_basis
+M 17
+TICK
+DETECTOR(0,4) rec[-18] rec[-9]
+DETECTOR(1,4) rec[-17] rec[-8]
+DETECTOR(2,4) rec[-16] rec[-7]
+DETECTOR(3,4) rec[-15] rec[-6]
+DETECTOR(4,4) rec[-14] rec[-5]
+DETECTOR(5,4) rec[-13] rec[-4]
+DETECTOR(6,4) rec[-12] rec[-3]
+DETECTOR(7,4) rec[-11] rec[-2]
+DETECTOR(8,4,1) rec[-1]
+
+# Round 5
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r5:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r5:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r5:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r5:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r5:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r5:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r5:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r5:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r5:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r5:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r5:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r5:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r5:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r5:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r5:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r5:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r5:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r5:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r5:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r5:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r5:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r5:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r5:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r5:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r5:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r5:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r5:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r5:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r5:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r5:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r5:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r5:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r5:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r5:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r5:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r5:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r5:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r5:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r5:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r5:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r5:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r5:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r5:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r5:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r5:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r5:Z_basis
+M 17
+TICK
+DETECTOR(0,5) rec[-18] rec[-9]
+DETECTOR(1,5) rec[-17] rec[-8]
+DETECTOR(2,5) rec[-16] rec[-7]
+DETECTOR(3,5) rec[-15] rec[-6]
+DETECTOR(4,5) rec[-14] rec[-5]
+DETECTOR(5,5) rec[-13] rec[-4]
+DETECTOR(6,5) rec[-12] rec[-3]
+DETECTOR(7,5) rec[-11] rec[-2]
+DETECTOR(8,5,1) rec[-1]
+
+# Round 6
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r6:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r6:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r6:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r6:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r6:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r6:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r6:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r6:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r6:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r6:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r6:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r6:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r6:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r6:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r6:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r6:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r6:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r6:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r6:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r6:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r6:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r6:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r6:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r6:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r6:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r6:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r6:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r6:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r6:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r6:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r6:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r6:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r6:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r6:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r6:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r6:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r6:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r6:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r6:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r6:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r6:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r6:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r6:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r6:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r6:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r6:Z_basis
+M 17
+TICK
+DETECTOR(0,6) rec[-18] rec[-9]
+DETECTOR(1,6) rec[-17] rec[-8]
+DETECTOR(2,6) rec[-16] rec[-7]
+DETECTOR(3,6) rec[-15] rec[-6]
+DETECTOR(4,6) rec[-14] rec[-5]
+DETECTOR(5,6) rec[-13] rec[-4]
+DETECTOR(6,6) rec[-12] rec[-3]
+DETECTOR(7,6) rec[-11] rec[-2]
+DETECTOR(8,6,1) rec[-1]
+
+# Round 7
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r7:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r7:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r7:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r7:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r7:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r7:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r7:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r7:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r7:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r7:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r7:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r7:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r7:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r7:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r7:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r7:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r7:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r7:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r7:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r7:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r7:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r7:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r7:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r7:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r7:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r7:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r7:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r7:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r7:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r7:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r7:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r7:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r7:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r7:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r7:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r7:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r7:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r7:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r7:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r7:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r7:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r7:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r7:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r7:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r7:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r7:Z_basis
+M 17
+TICK
+DETECTOR(0,7) rec[-18] rec[-9]
+DETECTOR(1,7) rec[-17] rec[-8]
+DETECTOR(2,7) rec[-16] rec[-7]
+DETECTOR(3,7) rec[-15] rec[-6]
+DETECTOR(4,7) rec[-14] rec[-5]
+DETECTOR(5,7) rec[-13] rec[-4]
+DETECTOR(6,7) rec[-12] rec[-3]
+DETECTOR(7,7) rec[-11] rec[-2]
+DETECTOR(8,7,1) rec[-1]
+
+# Round 8
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r8:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r8:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r8:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r8:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r8:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r8:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r8:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r8:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r8:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r8:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r8:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r8:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r8:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r8:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r8:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r8:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r8:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r8:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r8:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r8:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r8:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r8:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r8:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r8:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r8:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r8:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r8:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r8:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r8:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r8:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r8:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r8:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r8:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r8:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r8:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r8:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r8:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r8:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r8:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r8:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r8:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r8:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r8:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r8:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r8:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r8:Z_basis
+M 17
+TICK
+DETECTOR(0,8) rec[-18] rec[-9]
+DETECTOR(1,8) rec[-17] rec[-8]
+DETECTOR(2,8) rec[-16] rec[-7]
+DETECTOR(3,8) rec[-15] rec[-6]
+DETECTOR(4,8) rec[-14] rec[-5]
+DETECTOR(5,8) rec[-13] rec[-4]
+DETECTOR(6,8) rec[-12] rec[-3]
+DETECTOR(7,8) rec[-11] rec[-2]
+DETECTOR(8,8,1) rec[-1]
+
+# Round 9
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r9:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r9:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r9:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r9:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r9:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r9:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r9:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r9:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r9:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r9:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r9:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r9:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r9:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r9:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r9:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r9:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r9:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r9:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r9:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r9:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r9:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r9:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r9:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r9:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r9:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r9:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r9:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r9:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r9:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r9:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r9:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r9:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r9:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r9:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r9:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r9:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r9:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r9:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r9:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r9:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r9:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r9:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r9:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r9:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r9:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r9:Z_basis
+M 17
+TICK
+DETECTOR(0,9) rec[-18] rec[-9]
+DETECTOR(1,9) rec[-17] rec[-8]
+DETECTOR(2,9) rec[-16] rec[-7]
+DETECTOR(3,9) rec[-15] rec[-6]
+DETECTOR(4,9) rec[-14] rec[-5]
+DETECTOR(5,9) rec[-13] rec[-4]
+DETECTOR(6,9) rec[-12] rec[-3]
+DETECTOR(7,9) rec[-11] rec[-2]
+DETECTOR(8,9,1) rec[-1]
+
+# Round 10
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r10:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r10:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r10:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r10:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r10:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r10:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r10:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r10:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r10:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r10:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r10:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r10:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r10:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r10:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r10:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r10:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r10:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r10:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r10:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r10:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r10:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r10:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r10:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r10:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r10:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r10:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r10:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r10:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r10:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r10:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r10:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r10:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r10:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r10:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r10:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r10:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r10:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r10:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r10:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r10:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r10:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r10:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r10:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r10:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r10:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r10:Z_basis
+M 17
+TICK
+DETECTOR(0,10) rec[-18] rec[-9]
+DETECTOR(1,10) rec[-17] rec[-8]
+DETECTOR(2,10) rec[-16] rec[-7]
+DETECTOR(3,10) rec[-15] rec[-6]
+DETECTOR(4,10) rec[-14] rec[-5]
+DETECTOR(5,10) rec[-13] rec[-4]
+DETECTOR(6,10) rec[-12] rec[-3]
+DETECTOR(7,10) rec[-11] rec[-2]
+DETECTOR(8,10,1) rec[-1]
+
+# Round 11
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r11:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r11:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r11:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r11:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r11:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r11:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r11:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r11:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r11:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r11:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r11:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r11:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r11:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r11:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r11:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r11:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r11:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r11:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r11:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r11:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r11:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r11:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r11:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r11:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r11:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r11:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r11:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r11:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r11:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r11:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r11:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r11:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r11:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r11:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r11:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r11:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r11:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r11:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r11:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r11:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r11:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r11:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r11:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r11:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r11:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r11:Z_basis
+M 17
+TICK
+DETECTOR(0,11) rec[-18] rec[-9]
+DETECTOR(1,11) rec[-17] rec[-8]
+DETECTOR(2,11) rec[-16] rec[-7]
+DETECTOR(3,11) rec[-15] rec[-6]
+DETECTOR(4,11) rec[-14] rec[-5]
+DETECTOR(5,11) rec[-13] rec[-4]
+DETECTOR(6,11) rec[-12] rec[-3]
+DETECTOR(7,11) rec[-11] rec[-2]
+DETECTOR(8,11,1) rec[-1]
+
+# Round 12
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r12:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r12:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r12:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r12:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r12:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r12:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r12:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r12:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r12:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r12:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r12:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r12:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r12:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r12:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r12:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r12:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r12:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r12:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r12:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r12:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r12:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r12:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r12:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r12:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r12:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r12:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r12:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r12:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r12:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r12:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r12:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r12:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r12:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r12:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r12:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r12:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r12:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r12:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r12:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r12:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r12:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r12:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r12:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r12:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r12:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r12:Z_basis
+M 17
+TICK
+DETECTOR(0,12) rec[-18] rec[-9]
+DETECTOR(1,12) rec[-17] rec[-8]
+DETECTOR(2,12) rec[-16] rec[-7]
+DETECTOR(3,12) rec[-15] rec[-6]
+DETECTOR(4,12) rec[-14] rec[-5]
+DETECTOR(5,12) rec[-13] rec[-4]
+DETECTOR(6,12) rec[-12] rec[-3]
+DETECTOR(7,12) rec[-11] rec[-2]
+DETECTOR(8,12,1) rec[-1]
+
+# Round 13
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r13:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r13:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r13:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r13:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r13:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r13:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r13:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r13:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r13:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r13:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r13:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r13:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r13:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r13:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r13:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r13:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r13:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r13:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r13:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r13:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r13:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r13:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r13:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r13:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r13:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r13:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r13:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r13:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r13:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r13:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r13:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r13:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r13:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r13:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r13:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r13:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r13:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r13:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r13:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r13:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r13:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r13:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r13:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r13:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r13:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r13:Z_basis
+M 17
+TICK
+DETECTOR(0,13) rec[-18] rec[-9]
+DETECTOR(1,13) rec[-17] rec[-8]
+DETECTOR(2,13) rec[-16] rec[-7]
+DETECTOR(3,13) rec[-15] rec[-6]
+DETECTOR(4,13) rec[-14] rec[-5]
+DETECTOR(5,13) rec[-13] rec[-4]
+DETECTOR(6,13) rec[-12] rec[-3]
+DETECTOR(7,13) rec[-11] rec[-2]
+DETECTOR(8,13,1) rec[-1]
+
+# Round 14
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r14:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r14:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r14:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r14:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r14:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r14:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r14:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r14:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r14:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r14:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r14:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r14:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r14:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r14:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r14:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r14:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r14:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r14:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r14:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r14:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r14:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r14:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r14:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r14:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r14:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r14:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r14:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r14:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r14:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r14:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r14:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r14:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r14:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r14:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r14:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r14:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r14:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r14:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r14:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r14:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r14:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r14:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r14:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r14:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r14:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r14:Z_basis
+M 17
+TICK
+DETECTOR(0,14) rec[-18] rec[-9]
+DETECTOR(1,14) rec[-17] rec[-8]
+DETECTOR(2,14) rec[-16] rec[-7]
+DETECTOR(3,14) rec[-15] rec[-6]
+DETECTOR(4,14) rec[-14] rec[-5]
+DETECTOR(5,14) rec[-13] rec[-4]
+DETECTOR(6,14) rec[-12] rec[-3]
+DETECTOR(7,14) rec[-11] rec[-2]
+DETECTOR(8,14,1) rec[-1]
+
+# Round 15
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r15:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r15:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r15:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r15:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r15:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r15:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r15:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r15:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r15:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r15:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r15:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r15:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r15:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r15:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r15:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r15:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r15:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r15:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r15:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r15:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r15:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r15:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r15:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r15:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r15:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r15:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r15:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r15:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r15:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r15:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r15:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r15:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r15:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r15:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r15:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r15:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r15:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r15:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r15:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r15:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r15:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r15:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r15:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r15:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r15:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r15:Z_basis
+M 17
+TICK
+DETECTOR(0,15) rec[-18] rec[-9]
+DETECTOR(1,15) rec[-17] rec[-8]
+DETECTOR(2,15) rec[-16] rec[-7]
+DETECTOR(3,15) rec[-15] rec[-6]
+DETECTOR(4,15) rec[-14] rec[-5]
+DETECTOR(5,15) rec[-13] rec[-4]
+DETECTOR(6,15) rec[-12] rec[-3]
+DETECTOR(7,15) rec[-11] rec[-2]
+DETECTOR(8,15,1) rec[-1]
+
+# Round 16
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r16:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r16:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r16:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r16:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r16:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r16:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r16:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r16:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r16:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r16:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r16:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r16:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r16:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r16:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r16:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r16:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r16:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r16:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r16:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r16:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r16:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r16:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r16:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r16:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r16:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r16:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r16:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r16:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r16:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r16:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r16:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r16:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r16:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r16:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r16:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r16:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r16:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r16:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r16:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r16:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r16:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r16:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r16:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r16:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r16:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r16:Z_basis
+M 17
+TICK
+DETECTOR(0,16) rec[-18] rec[-9]
+DETECTOR(1,16) rec[-17] rec[-8]
+DETECTOR(2,16) rec[-16] rec[-7]
+DETECTOR(3,16) rec[-15] rec[-6]
+DETECTOR(4,16) rec[-14] rec[-5]
+DETECTOR(5,16) rec[-13] rec[-4]
+DETECTOR(6,16) rec[-12] rec[-3]
+DETECTOR(7,16) rec[-11] rec[-2]
+DETECTOR(8,16,1) rec[-1]
+
+# Round 17
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r17:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r17:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r17:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r17:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r17:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r17:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r17:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r17:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r17:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r17:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r17:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r17:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r17:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r17:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r17:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r17:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r17:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r17:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r17:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r17:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r17:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r17:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r17:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r17:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r17:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r17:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r17:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r17:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r17:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r17:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r17:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r17:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r17:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r17:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r17:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r17:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r17:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r17:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r17:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r17:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r17:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r17:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r17:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r17:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r17:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r17:Z_basis
+M 17
+TICK
+DETECTOR(0,17) rec[-18] rec[-9]
+DETECTOR(1,17) rec[-17] rec[-8]
+DETECTOR(2,17) rec[-16] rec[-7]
+DETECTOR(3,17) rec[-15] rec[-6]
+DETECTOR(4,17) rec[-14] rec[-5]
+DETECTOR(5,17) rec[-13] rec[-4]
+DETECTOR(6,17) rec[-12] rec[-3]
+DETECTOR(7,17) rec[-11] rec[-2]
+DETECTOR(8,17,1) rec[-1]
+
+# Round 18
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r18:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r18:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r18:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r18:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r18:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r18:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r18:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r18:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r18:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r18:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r18:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r18:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r18:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r18:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r18:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r18:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r18:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r18:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r18:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r18:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r18:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r18:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r18:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r18:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r18:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r18:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r18:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r18:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r18:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r18:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r18:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r18:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r18:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r18:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r18:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r18:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r18:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r18:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r18:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r18:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r18:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r18:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r18:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r18:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r18:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r18:Z_basis
+M 17
+TICK
+DETECTOR(0,18) rec[-18] rec[-9]
+DETECTOR(1,18) rec[-17] rec[-8]
+DETECTOR(2,18) rec[-16] rec[-7]
+DETECTOR(3,18) rec[-15] rec[-6]
+DETECTOR(4,18) rec[-14] rec[-5]
+DETECTOR(5,18) rec[-13] rec[-4]
+DETECTOR(6,18) rec[-12] rec[-3]
+DETECTOR(7,18) rec[-11] rec[-2]
+DETECTOR(8,18,1) rec[-1]
+
+# Round 19
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r19:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r19:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r19:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r19:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r19:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r19:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r19:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r19:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r19:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r19:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r19:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r19:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r19:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r19:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r19:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r19:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r19:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r19:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r19:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r19:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r19:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r19:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r19:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r19:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r19:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r19:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r19:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r19:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r19:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r19:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r19:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r19:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r19:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r19:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r19:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r19:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r19:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r19:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r19:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r19:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r19:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r19:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r19:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r19:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r19:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r19:Z_basis
+M 17
+TICK
+DETECTOR(0,19) rec[-18] rec[-9]
+DETECTOR(1,19) rec[-17] rec[-8]
+DETECTOR(2,19) rec[-16] rec[-7]
+DETECTOR(3,19) rec[-15] rec[-6]
+DETECTOR(4,19) rec[-14] rec[-5]
+DETECTOR(5,19) rec[-13] rec[-4]
+DETECTOR(6,19) rec[-12] rec[-3]
+DETECTOR(7,19) rec[-11] rec[-2]
+DETECTOR(8,19,1) rec[-1]
+
+# Round 20
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r20:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r20:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r20:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r20:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r20:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r20:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r20:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r20:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r20:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r20:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r20:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r20:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r20:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r20:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r20:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r20:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r20:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r20:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r20:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r20:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r20:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r20:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r20:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r20:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r20:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r20:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r20:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r20:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r20:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r20:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r20:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r20:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r20:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r20:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r20:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r20:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r20:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r20:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r20:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r20:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r20:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r20:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r20:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r20:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r20:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r20:Z_basis
+M 17
+TICK
+DETECTOR(0,20) rec[-18] rec[-9]
+DETECTOR(1,20) rec[-17] rec[-8]
+DETECTOR(2,20) rec[-16] rec[-7]
+DETECTOR(3,20) rec[-15] rec[-6]
+DETECTOR(4,20) rec[-14] rec[-5]
+DETECTOR(5,20) rec[-13] rec[-4]
+DETECTOR(6,20) rec[-12] rec[-3]
+DETECTOR(7,20) rec[-11] rec[-2]
+DETECTOR(8,20,1) rec[-1]
+
+# Round 21
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r21:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r21:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r21:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r21:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r21:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r21:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r21:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r21:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r21:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r21:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r21:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r21:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r21:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r21:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r21:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r21:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r21:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r21:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r21:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r21:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r21:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r21:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r21:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r21:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r21:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r21:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r21:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r21:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r21:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r21:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r21:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r21:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r21:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r21:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r21:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r21:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r21:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r21:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r21:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r21:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r21:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r21:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r21:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r21:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r21:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r21:Z_basis
+M 17
+TICK
+DETECTOR(0,21) rec[-18] rec[-9]
+DETECTOR(1,21) rec[-17] rec[-8]
+DETECTOR(2,21) rec[-16] rec[-7]
+DETECTOR(3,21) rec[-15] rec[-6]
+DETECTOR(4,21) rec[-14] rec[-5]
+DETECTOR(5,21) rec[-13] rec[-4]
+DETECTOR(6,21) rec[-12] rec[-3]
+DETECTOR(7,21) rec[-11] rec[-2]
+DETECTOR(8,21,1) rec[-1]
+
+# Round 22
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r22:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r22:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r22:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r22:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r22:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r22:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r22:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r22:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r22:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r22:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r22:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r22:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r22:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r22:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r22:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r22:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r22:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r22:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r22:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r22:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r22:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r22:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r22:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r22:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r22:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r22:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r22:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r22:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r22:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r22:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r22:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r22:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r22:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r22:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r22:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r22:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r22:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r22:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r22:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r22:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r22:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r22:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r22:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r22:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r22:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r22:Z_basis
+M 17
+TICK
+DETECTOR(0,22) rec[-18] rec[-9]
+DETECTOR(1,22) rec[-17] rec[-8]
+DETECTOR(2,22) rec[-16] rec[-7]
+DETECTOR(3,22) rec[-15] rec[-6]
+DETECTOR(4,22) rec[-14] rec[-5]
+DETECTOR(5,22) rec[-13] rec[-4]
+DETECTOR(6,22) rec[-12] rec[-3]
+DETECTOR(7,22) rec[-11] rec[-2]
+DETECTOR(8,22,1) rec[-1]
+
+# Round 23
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r23:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r23:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r23:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r23:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r23:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r23:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r23:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r23:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r23:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r23:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r23:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r23:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r23:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r23:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r23:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r23:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r23:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r23:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r23:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r23:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r23:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r23:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r23:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r23:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r23:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r23:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r23:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r23:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r23:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r23:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r23:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r23:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r23:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r23:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r23:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r23:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r23:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r23:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r23:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r23:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r23:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r23:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r23:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r23:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r23:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r23:Z_basis
+M 17
+TICK
+DETECTOR(0,23) rec[-18] rec[-9]
+DETECTOR(1,23) rec[-17] rec[-8]
+DETECTOR(2,23) rec[-16] rec[-7]
+DETECTOR(3,23) rec[-15] rec[-6]
+DETECTOR(4,23) rec[-14] rec[-5]
+DETECTOR(5,23) rec[-13] rec[-4]
+DETECTOR(6,23) rec[-12] rec[-3]
+DETECTOR(7,23) rec[-11] rec[-2]
+DETECTOR(8,23,1) rec[-1]
+
+# Round 24
+# Liou--Lai Fig. 4 Part A: six weight-2 Z-pair checks
+# QEC_ROLE ancilla_reset:z12:r24:Z_basis
+R 9
+# QEC_ROLE ancilla_reset:z23:r24:Z_basis
+R 10
+# QEC_ROLE ancilla_reset:z45:r24:Z_basis
+R 11
+# QEC_ROLE ancilla_reset:z56:r24:Z_basis
+R 12
+# QEC_ROLE ancilla_reset:z78:r24:Z_basis
+R 13
+# QEC_ROLE ancilla_reset:z89:r24:Z_basis
+R 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r24:liou_lai_fig4A:step01:q1
+CX 0 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r24:liou_lai_fig4A:step02:q2
+CX 1 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r24:liou_lai_fig4A:step03:q4
+CX 3 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r24:liou_lai_fig4A:step04:q5
+CX 4 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r24:liou_lai_fig4A:step05:q7
+CX 6 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r24:liou_lai_fig4A:step06:q8
+CX 7 14
+TICK
+# QEC_ROLE data_ancilla_coupling:z12:r24:liou_lai_fig4A:step07:q2
+CX 1 9
+TICK
+# QEC_ROLE data_ancilla_coupling:z23:r24:liou_lai_fig4A:step08:q3
+CX 2 10
+TICK
+# QEC_ROLE data_ancilla_coupling:z45:r24:liou_lai_fig4A:step09:q5
+CX 4 11
+TICK
+# QEC_ROLE data_ancilla_coupling:z56:r24:liou_lai_fig4A:step10:q6
+CX 5 12
+TICK
+# QEC_ROLE data_ancilla_coupling:z78:r24:liou_lai_fig4A:step11:q8
+CX 7 13
+TICK
+# QEC_ROLE data_ancilla_coupling:z89:r24:liou_lai_fig4A:step12:q9
+CX 8 14
+TICK
+# QEC_ROLE ancilla_measurement:z12:r24:Z_basis
+M 9
+# QEC_ROLE ancilla_measurement:z23:r24:Z_basis
+M 10
+# QEC_ROLE ancilla_measurement:z45:r24:Z_basis
+M 11
+# QEC_ROLE ancilla_measurement:z56:r24:Z_basis
+M 12
+# QEC_ROLE ancilla_measurement:z78:r24:Z_basis
+M 13
+# QEC_ROLE ancilla_measurement:z89:r24:Z_basis
+M 14
+TICK
+# Liou--Lai Fig. 4 Part B: two weight-6 X-block checks sharing flag f1
+# QEC_ROLE ancilla_reset:x123456:r24:X_basis
+RX 15
+# QEC_ROLE ancilla_reset:x456789:r24:X_basis
+RX 16
+# QEC_ROLE flag_reset:f1:r24:Z_basis
+R 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r24:liou_lai_fig4B:step01:q1
+CX 15 0
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r24:liou_lai_fig4B:step02
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r24:liou_lai_fig4B:step03:q7
+CX 16 6
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r24:liou_lai_fig4B:step04:q3
+CX 15 2
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r24:liou_lai_fig4B:step05
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r24:liou_lai_fig4B:step06:q9
+CX 16 8
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r24:liou_lai_fig4B:step07:q5
+CX 15 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r24:liou_lai_fig4B:step08:q5
+CX 16 4
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r24:liou_lai_fig4B:step09:q4
+CX 15 3
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r24:liou_lai_fig4B:step10:q8
+CX 16 7
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r24:liou_lai_fig4B:step11:q2
+CX 15 1
+TICK
+# QEC_ROLE flag_coupling:x123456_to_f1:r24:liou_lai_fig4B:step12
+CX 15 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r24:liou_lai_fig4B:step13:q4
+CX 16 3
+TICK
+# QEC_ROLE flag_coupling:x456789_to_f1:r24:liou_lai_fig4B:step14
+CX 16 17
+TICK
+# QEC_ROLE data_ancilla_coupling:x123456:r24:liou_lai_fig4B:step15:q6
+CX 15 5
+TICK
+# QEC_ROLE data_ancilla_coupling:x456789:r24:liou_lai_fig4B:step16:q6
+CX 16 5
+TICK
+# QEC_ROLE ancilla_measurement:x123456:r24:X_basis
+MX 15
+# QEC_ROLE ancilla_measurement:x456789:r24:X_basis
+MX 16
+# QEC_ROLE flag_measurement:f1:r24:Z_basis
+M 17
+TICK
+DETECTOR(0,24) rec[-18] rec[-9]
+DETECTOR(1,24) rec[-17] rec[-8]
+DETECTOR(2,24) rec[-16] rec[-7]
+DETECTOR(3,24) rec[-15] rec[-6]
+DETECTOR(4,24) rec[-14] rec[-5]
+DETECTOR(5,24) rec[-13] rec[-4]
+DETECTOR(6,24) rec[-12] rec[-3]
+DETECTOR(7,24) rec[-11] rec[-2]
+DETECTOR(8,24,1) rec[-1]
+
+# Final Z-basis data measurement
+# QEC_ROLE final_data_measurement:Z_basis
+M 0 1 2 3 4 5 6 7 8
+DETECTOR(0,25) rec[-9] rec[-8] rec[-18]
+DETECTOR(1,25) rec[-8] rec[-7] rec[-17]
+DETECTOR(2,25) rec[-6] rec[-5] rec[-16]
+DETECTOR(3,25) rec[-5] rec[-4] rec[-15]
+DETECTOR(4,25) rec[-3] rec[-2] rec[-14]
+DETECTOR(5,25) rec[-2] rec[-1] rec[-13]
+OBSERVABLE_INCLUDE(0) rec[-9] rec[-6] rec[-3]
